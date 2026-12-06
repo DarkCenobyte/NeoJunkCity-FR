@@ -15,8 +15,8 @@ from speech import obj, read
 
 DEV = Path(__file__).resolve().parent
 ROOT = DEV.parent
-ZIP = ROOT / 'Neo-Junk-City-FR-0.8.2-alpha.zip'
-SHA = '510b0486d5ab4a8ddf1bb7fe43947afb69dfb318a9d1779f7384bfe535046cca'
+ZIP = ROOT / 'Neo-Junk-City-FR-0.8.3-alpha.zip'
+SHA = '234bccc492f685836f8f293b72fd94426dd9df6c9f3251ada84fc74c8f70cf6e'
 
 
 def check(ok, message):
@@ -73,7 +73,7 @@ def catalogue(data):
 
 
 def sources():
-    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 0.8.2 alpha')
+    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 0.8.3 alpha')
     with zipfile.ZipFile(ZIP) as z:
         entries = json.loads(z.read('Patch-FR/manifest.json'))
         for item in entries:

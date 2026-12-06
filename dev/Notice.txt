@@ -1,5 +1,8 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.2 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.3 alpha   /   Windows, édition Steam 1.b
+
+La version 0.8.3 corrige une phrase de la narration au début du jeu.
+Les autres textes et les graphismes de la version 0.8.2 sont inchangés.
 
 Cette version reste en alpha pendant ma relecture et mes tests en jeu.
 Vous pouvez déjà l’essayer et signaler une erreur, un texte coupé ou un

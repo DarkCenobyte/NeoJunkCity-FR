@@ -19,6 +19,6 @@ Pour cette seconde commande, vous pouvez aussi passer le dossier du jeu en argum
 
 Modifiez les tracés dans les scripts puis relancez la reconstruction. Les dossiers `_travail/src` et `_travail/fr` permettent de comparer les PNG à leur taille native. Les fichiers intermédiaires sont régénérés à chaque exécution. Gardez ces extraits du jeu sur votre ordinateur.
 
-`assembler.py` vérifie que les modifications restent dans les zones prévues. Il écrit les différences dans `dev/credits/Pixels.bin` et les résultats du contrôle dans `_travail/controle.json`. Pour la version 0.8.2 alpha, le SHA-256 de `Pixels.bin` est `16a61cf3d9cdff41ff5206c64c84661a0fa0f5b10d69c94791856f23e4cd3667`.
+`assembler.py` vérifie que les modifications restent dans les zones prévues. Il écrit les différences dans `dev/credits/Pixels.bin` et les résultats du contrôle dans `_travail/controle.json`. Pour la version 0.8.3 alpha, le SHA-256 de `Pixels.bin` est `16a61cf3d9cdff41ff5206c64c84661a0fa0f5b10d69c94791856f23e4cd3667`.
 
 Après une retouche, recompilez le module C# qui embarque `Pixels.bin`, puis reconstruisez le patch. La bannière du générique est un PNG séparé.
