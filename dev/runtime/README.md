@@ -1,0 +1,83 @@
+# Menu et module Unity
+
+Ces outils avancés ciblent le jeu Windows Steam 1.b. Ils travaillent dans
+le dépôt, placé à côté de `Neo Junk City.exe`. Les fichiers du jeu servent
+de référence. Si le patch est installé, les outils relisent les originaux
+de `level0` et `Assembly-CSharp.dll` dans `NJC-FR-originaux`.
+
+Lance d’abord `python dev/atelier.py preparer` depuis la racine du dépôt.
+Les commandes suivantes s’exécutent dans PowerShell depuis cette même
+racine. Arrête-toi à la première erreur. Conserve les contrôles Python
+activés et sauvegarde tes modifications locales avant toute reconstruction.
+
+## Retoucher le menu
+
+`python dev/runtime/build_menu.py` reconstruit la scène du titre et son
+bouton Français dans `dev/runtime/out/level0`. Modifie ce script si tu
+veux changer l’emplacement du bouton.
+
+## Retoucher le module français
+
+La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
+de travail dans le module du patch 0.8.2 alpha. Le script lit les données
+de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
+
+* `dev/credits/scene.json` contient les textes propres à certaines scènes.
+  Modifie le champ `fr`. Conserve `source`, y compris le nom de l’objet
+  Unity avant la barre verticale, et le champ `mode`. Les clés doivent
+  rester uniques dans chaque catégorie. Le script `words.py` génère
+  `Words.g.cs` à chaque compilation.
+* `dev/credits/Pixels.bin` contient les changements de pixels. Les outils
+  dans [visuels](../qa/visuels/) permettent de les redessiner.
+
+Dans `dev/credits`, les sources C# gèrent l’affichage des graphismes
+(`Artwork.cs`), les caractères de secours (`Glyphs.cs`), les textes
+de scène (`Local.cs`) et la bannière du générique (`FrenchCredits.cs`).
+Pour changer uniquement l’image de la bannière, remplace le PNG préparé
+dans `dev/art`. Le jeu en conserve les proportions. Le rapport 3:1 est
+celui prévu pour l’espacement du générique.
+
+Après une modification du code, des textes de scène ou du lettrage,
+utilise le SDK .NET 8 et lance `./dev/credits/build.ps1`. Le script
+recompile le module puis raccorde ses fonctions à la DLL intermédiaire
+`dev/credits/base.dll`. Les deux DLL obtenues vont dans
+`dev/runtime/out/Managed`. Reviens ensuite aux instructions de construction
+du patch. Le compilateur C# peut produire des octets différents selon
+la version du SDK et les fins de ligne des sources.
+
+## Reconstruire la DLL intermédiaire
+
+Cette étape sert à étudier ou modifier les fonctions internes du jeu.
+La préparation habituelle fournit déjà la DLL intermédiaire. Pour la
+reproduire depuis le code, il faut le SDK .NET 8 et les bibliothèques
+`Mono.Cecil.dll` et `Mono.Cecil.Rocks.dll` de la même version (0.11.6).
+Remplace la valeur de `$cecil` par le dossier qui les contient.
+
+```powershell
+$cecil = 'C:\dependances\cecil'
+Push-Location dev/runtime
+dotnet build Patch.csproj -c Debug "-p:CecilDir=$cecil"
+dotnet bin/Debug/net8.0/Patch.dll
+python compact.py
+dotnet bin/Debug/net8.0/Patch.dll --verify
+Get-FileHash out/Managed/Assembly-CSharp.dll, ../credits/base.dll
+Pop-Location
+```
+
+`Program.cs` ajoute la langue française et utilise les libellés de
+`tables.fr` et `controls.json`. Dans `messages.fr.json`, chaque clé est le
+SHA-256 du fragment anglais en UTF-8, espaces compris. Le programme
+retrouve ces fragments dans les méthodes énumérées par `methods.txt`.
+Les fichiers locaux `plan.json` et `review-tables.txt` contiennent des
+textes du jeu et doivent rester privés.
+
+Avec les sources fournies, les deux empreintes doivent correspondre.
+La sortie de cette étape est encore intermédiaire. Relance
+`./dev/credits/build.ps1` pour rétablir les fonctions du module dans
+la sortie finale. Tu peux alors exécuter `./dev/credits/verify.ps1` pour
+vérifier les références et les branchements avec Mono.Cecil.
+
+Si tu changes la DLL intermédiaire, `hook.py` doit être adapté avant
+de l’utiliser comme nouvelle base. Son contrôle d’empreinte protège
+des décalages de tables et d’instructions incompatibles. Examine les
+nouveaux décalages et les signatures avant de modifier cette vérification.

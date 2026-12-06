@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
+namespace NJC {
+ public static partial class FrenchCredits {
+  static readonly Dictionary<string,string> ui=new Dictionary<string,string>(),
+   speech=new Dictionary<string,string>(),label=new Dictionary<string,string>(),
+   chat=new Dictionary<string,string>(),word=new Dictionary<string,string>();
+  static FrenchCredits(){LoadWords();}
+  static string Local(Dictionary<string,string> table,string value,int language) {
+   if(language!=9 || String.IsNullOrEmpty(value))return value;
+   string translated;
+   return table.TryGetValue(value.Replace("\r\n","\n").Trim(),out translated)?translated:value;
+  }
+  public static string Speech(string value,int id,int language) {
+   return id<0 || id==2460 ? Local(speech,value,language) : value;
+  }
+  public static string Label(string value,int id,int language) {
+   return id<0 ? Local(label,value,language) : value;
+  }
+  public static string Chat(string value,int language){return Local(chat,value,language);}
+  public static string Word(string value,int language){return Local(word,value,language);}
+  // Only the original, visible string is substituted. Keep action IDs, lookup keys,
+  // component names and serialized values intact. Yield to later game updates.
+  sealed class Replacement {
+   public Graphic g;
+   public string source,translated;
+  }
+  static readonly List<Replacement> saved=new List<Replacement>();
+  static int lastLanguage=-2;
+  static bool pending=true;
+  static int rescan=-1;
+  static void Loaded(Scene scene,LoadSceneMode mode){pending=true;}
+  static string Read(Graphic g) {
+   var tmp=g as TMP_Text;
+   return tmp ? tmp.text : ((Text)g).text;
+  }
+  static void Write(Graphic g,string value) {
+   var tmp=g as TMP_Text;
+   if(tmp)tmp.text=value;else ((Text)g).text=value;
+  }
+  static void Translate(Graphic g) {
+   if(!g || !g.gameObject.scene.IsValid() || !g.gameObject.scene.isLoaded)return;
+   string s=Read(g),f;
+   if(String.IsNullOrEmpty(s) || !ui.TryGetValue(g.name+"|"+s.Replace("\r\n","\n").Trim(),out f) || s==f)return;
+   saved.Add(new Replacement {g=g,source=s,translated=f});
+   Write(g,f);
+  }
+  public static void Refresh(int language) {
+   if(!pending && language==lastLanguage && (rescan<0 || Time.frameCount<rescan))return;
+   try {
+    if(lastLanguage==-2)SceneManager.sceneLoaded+=Loaded;
+    bool again=pending || language!=lastLanguage;
+    RefreshWins(language);
+    FrenchGlyphs.Refresh(language==9);
+    pending=false;lastLanguage=language;
+    rescan=again && language==9 ? Time.frameCount+12 : -1;
+    for(int i=saved.Count-1;i>=0;i--) {
+     var entry=saved[i];
+     if(!entry.g || Read(entry.g)!=entry.translated)saved.RemoveAt(i);
+     else if(language!=9){Write(entry.g,entry.source);saved.RemoveAt(i);}
+    }
+    if(language!=9)return;
+    foreach(var t in Resources.FindObjectsOfTypeAll<TMP_Text>())Translate(t);
+    foreach(var t in Resources.FindObjectsOfTypeAll<Text>())Translate(t);
+   } catch(Exception ex){Debug.LogWarning("NJC FR: "+ex.Message);}
+  }
+ }
+}

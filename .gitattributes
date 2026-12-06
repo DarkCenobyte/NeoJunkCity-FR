@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.zip binary
+*.png binary
+*.njc binary
+# Preserve the exact compiler inputs across Windows and Unix checkouts.
+dev/credits/*.cs -text

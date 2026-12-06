@@ -1,0 +1,173 @@
+Oui
+Non
+Ajouter
+Remplacer
+Supprimer
+Échanger
+Annuler
+Aucun
+OK
+Terminé
+Par défaut
+Choisir une manette
+Appuie sur un bouton ou déplace un axe de la manette à utiliser.
+Attribution de la manette
+{0} est déjà attribué à {1}. Attribuer cette manette à {2} ?
+Relâche tous les sticks et ramène tous les axes au neutre, puis appuie sur un bouton ou attends la fin du compte à rebours.
+Appuie sur un bouton ou déplace un axe pour l'associer à {0}.
+Déplace un axe pour l'associer à {0}.
+Appuie sur une touche pour l'associer à {0}. Les combinaisons sont possibles. Pour attribuer une touche de modification seule, maintiens-la enfoncée une seconde.
+Appuie sur un bouton de la souris ou déplace un axe pour l'associer à {0}.
+Déplace un axe pour l'associer à {0}.
+Conflit de commandes
+{0} est déjà utilisé et ne peut pas être remplacé.
+{0} est déjà utilisé. Remplacer l'affectation actuelle ?
+{0} est déjà utilisé. Choisis Remplacer pour changer son affectation ou Ajouter pour conserver les deux actions.
+Attribution de la souris
+La souris est déjà attribuée à {0}. L'attribuer à {1} ?
+Calibrer la manette
+Régler le point neutre
+Ramène {0} au neutre, puis appuie sur un bouton ou attends la fin du compte à rebours.
+Régler l'amplitude
+Parcours toute l'amplitude de {0}, puis appuie sur un bouton ou attends la fin du compte à rebours.
+Réglage de la sensibilité
+Rétablir les réglages par défaut
+Rétablir les commandes par défaut ?
+Rétablir les commandes par défaut pour tous les joueurs ?
+Actions
+Clavier
+Souris
+Manette
+Retirer
+Calibrer
+Attribuer une manette
+Sensibilité
+RETOUR
+Réglages par défaut
+Joueurs :
+Manette :
+Manettes attribuées :
+Réglages :
+Catégories :
+Zone morte :
+Point neutre :
+Sensibilité :
+Inverser
+Calibrer
+Ctrl
+Alt
+Maj
+Commande
+Se déplacer
+Droite
+Gauche
+Haut
+Bas
+Courir
+Tirer
+Pause
+Afficher les zones interactives
+Passer la réplique
+Confirmer
+Annuler / Retour
+Changer de munitions
+Changer d'équipement
+Inventaire
+Examiner
+Utiliser l'équipement
+Tablette
+Vitesse du curseur à la manette
+COMBO
+SYNCHRO !
+OPTIMISÉ !
+SURRÉGIME !
+HYPERSYNCHRO !
+SATURATION !!
+CRITIQUE !!
+SINGULARITÉ !
+SIGNAL PERDU
+SYNCHRO MAX  x{0}
+CHARGE RAPIDE
+BITS x1,2
+DÉLAIS RÉDUITS
++1 ÉNERGIE PAR ÉLIM.
+BITS x1,5
++2 ÉNERGIE PAR ÉLIM.
+ÉNERGIE MAX
+CADENCE MAX
++1 ÉNERGIE
+CHARGE ACCÉLÉRÉE
+TOUS LES BONUS ACTIFS
+CADENCE ACCRUE
+CADENCE ENCORE ACCRUE
+BITS x{0}
++{0} ÉNERGIE
++ÉNERGIE
+SCAN {0}
+FICHE AJOUTÉE
+NOUVELLE FICHE
+TRANSFERT
+NOUVEAU BONUS DE SCAN !
+DÉJÀ FICHÉ
+SCAN TERMINÉ
+{0} ÉNERGIE
+PREMIÈRE FRAPPE !
+INTERCEPTION !
+DOUBLE COEUR !
+TRIPLE COEUR !!
+MULTICOEUR x{0} !!!
+CONTRE !
+BOUCLIER BRISÉ !
+PRÊT !
+ENNEMI DÉTECTÉ
++{0} PV
+INTÉGRITÉ RÉTABLIE
+DÉROBÉ !
++{0} BITS
+EN PLEIN GENOU !
+CASSE RÉUSSI
+PUISSANCE ACCRUE !
+DÉGÂTS x{0}
+CADENCE x{0}
+CHARGE x{0}
+BLINDAGE RENFORCÉ !
+DÉGÂTS SUBIS -{0} %
+CORRECTIF APPLIQUÉ
+INTÉGRITÉ FAIBLE
+MODE COMBAT
+CHARGEMENT
+DONNÉES SAUVEGARDÉES
+CIBLE NEUTRALISÉE.
+OVERCLOCK
+OVERCLOCK  {0}
+OVERCLOCK !
+LE TEMPS REPREND
+SURCHARGE
+SURCHARGE !!
+SUPERCHARGE !!
+SURCHARGE MAX !!!
+PERCUTÉ !
+IMPACTS x{0} !
+HORS SERVICE !
+ÉPAVES x{0} !
+GO !!
+ARRIVÉE !
++{0} S
+POINT DE CONTRÔLE !
+PRESQUE !
+TOUCHÉ !
+COUPS AU BUT x{0}
+COFFRÉ !
+TEMPS ÉCOULÉ !
+BIEN JOUÉ !
+OR !
+ARGENT !
+BRONZE !
+SUSPECT
+MPH
+SUSPECT ! FONCE DESSUS !
+Échec de la sauvegarde. Tes sauvegardes précédentes sont intactes. Réessaie dans un instant.
+Steam n'a pas pu identifier ton compte. Ferme le jeu, vérifie que Steam est lancé et que tu es connecté, puis relance le jeu depuis Steam.
+Le jeu est déjà lancé. Ferme l'autre instance, puis relance le jeu.
+Impossible d'ouvrir ta sauvegarde en toute sécurité. Ferme le jeu, vérifie l'espace disque disponible et relance le jeu depuis Steam. Si le problème persiste, conserve tes fichiers de sauvegarde et contacte l'assistance.
+Fermer le jeu

@@ -1,0 +1,90 @@
+NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
+Patch 0.8.2 alpha   /   Windows, édition Steam 1.b
+
+Cette version reste en alpha pendant ma relecture et mes tests en jeu.
+Vous pouvez déjà l’essayer et signaler une erreur, un texte coupé ou un
+problème d’installation sur la page du projet. Indiquez si possible la
+scène, le personnage et les mots affichés. Pensez à masquer les spoilers.
+
+https://github.com/DarkCenobyte/NeoJunkCity-FR
+
+J’ai réalisé ce projet à partir du jeu. ChatGPT a effectué la traduction
+et m’a aidé à développer le patch. Je travaille sur les choix de langue,
+les corrections, la relecture et les tests. Un modèle local a aussi aidé
+à préparer une partie des textes.
+
+Le français dispose de son propre bouton sur l’écran titre. L’anglais et
+les sept autres langues officielles restent disponibles. Le patch adapte
+28 visuels, dont les titres de chapitre, des enseignes et des bandeaux de
+combat. Il adapte aussi l’animation de victoire et ajoute une bannière
+au générique français, après les traductions officielles.
+
+AUTRE TRADUCTION
+
+Le projet de tonyctalope, réalisé avec Claude, est une autre traduction
+française. J’ai développé ma traduction indépendamment, à partir du jeu.
+Merci à lui pour son travail, consulté à titre de comparaison.
+Chacun peut choisir la version qu’il préfère. Désinstalle le patch en
+place avant d’en essayer un autre.
+
+https://github.com/tonyctalope/NeoJunkCity-FR
+
+INSTALLATION
+
+Si une ancienne édition est installée, suis d'abord la procédure de retour
+à la version d'origine avec son propre Desinstaller.cmd. Le bouton FRANÇAIS
+ne permet pas de distinguer les éditions.
+
+1. Ferme le jeu. Décompresse l'archive dans le dossier qui contient
+   Neo Junk City.exe. Garde tous les fichiers de Patch-FR ensemble.
+2. Ouvre Patch-FR et lance Installer.cmd. Aucun téléchargement ni
+   environnement Python n'est nécessaire. Le script utilise Windows
+   PowerShell et contrôle les empreintes SHA-256 avant et après l'installation.
+3. Lance le jeu et clique sur FRANÇAIS en bas à droite de l'écran titre,
+   entre le japonais et le numéro de version.
+
+Conserve le dossier NJC-FR-originaux et le dossier du patch.
+
+Pour commencer entièrement en français, sélectionne la langue avant de
+créer un nouveau profil ou une nouvelle partie. Le jeu conserve au moins
+certains libellés dans le profil, notamment le nom de la sauvegarde
+automatique. Le patch ne convertit pas les textes déjà enregistrés.
+
+RETOUR À LA VERSION D'ORIGINE
+
+Sélectionne d'abord une langue officielle dans le jeu, puis quitte-le.
+Lance Desinstaller.cmd. Le script restaure les trois originaux locaux
+et retire les quatre fichiers ajoutés après vérification de leurs empreintes.
+Il ne modifie aucune sauvegarde.
+
+COMPATIBILITÉ
+
+L'installation exige les empreintes exactes de la version testée. Une mise
+à jour de Steam, une vérification des fichiers ou un autre mod peut changer
+ces empreintes. Dans ce cas, conserve tes sauvegardes et tes originaux.
+Ne mélange pas les fichiers de deux versions. Le script refuse d'écraser
+un fichier inattendu. En cas d'interruption pendant le remplacement, garde
+aussi le dossier NJC-FR-travail pour faciliter la récupération.
+
+CONTENU
+
+Le patch reconstruit resources.assets, level0 et Managed/Assembly-CSharp.dll
+à partir des fichiers présents sur la machine. Il ajoute EmailData_FR.txt,
+French.json et FrenchCredits.png dans StreamingAssets, ainsi que le module
+NJCFrenchCredits.dll dans Managed. Les fichiers .njc contiennent des
+instructions de copie et les données nouvelles, compressées.
+
+Les langues officielles sont conservées. Chaque texte Adventure Creator
+garde son identifiant, son emplacement et ses commandes d'animation.
+Les réglages typographiques du français reprennent ceux de l'allemand.
+Le minutage des scènes reste celui du jeu. La durée d'affichage peut varier
+avec la longueur du texte.
+
+Le module NJCFrenchCredits.dll traduit aussi des textes propres aux scènes,
+dont le chat de Dekoo et des phrases du combat contre le Kraken. Certaines
+consignes changent selon les commandes ou l'avancement de la partie.
+Les graphismes traduits par le jeu utilisent les variantes françaises
+lorsqu’elles existent. Les inscriptions fixes hors de ces variantes et les
+vidéos sont conservées. Pour les graphismes, le module lit les pixels
+d’origine et applique uniquement les différences de lettrage.
+Certains noms, surnoms et passages chantés restent en anglais.

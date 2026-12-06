@@ -1,0 +1,60 @@
+# Reconstruire la VF de Neo Junk City
+
+Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.2-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
+
+## Préparer les données locales
+
+Utilisez Python 3 récent sans l’option `-O`. La préparation et la construction du ZIP utilisent la bibliothèque standard. Elles ont été testées sous Windows avec Python 3.15.
+
+Placez le dossier du dépôt directement dans le dossier du jeu Windows Steam 1.b. Vous devez avoir la structure suivante, quel que soit le nom du dossier du dépôt.
+
+```text
+Neo Junk City/
+  Neo Junk City.exe
+  Neo Junk City_Data/
+  NeoJunkCity-FR/
+    Neo-Junk-City-FR-0.8.2-alpha.zip
+    dev/
+      atelier.py
+```
+
+Ouvrez PowerShell dans le dossier du dépôt et lancez la préparation une fois.
+
+```powershell
+python -X utf8 dev/atelier.py preparer
+```
+
+La commande vérifie le ZIP et les empreintes du jeu. Si cette VF est installée, elle lit les originaux dans `NJC-FR-originaux`. Elle reconstitue les fichiers de travail sur votre ordinateur en appliquant les deltas en mémoire. Elle s’arrête si un fichier à préparer existe déjà avec un contenu différent.
+
+Le fichier `dev/base.njc` est un delta intermédiaire pour la recompilation du module. Les fichiers `Installer.cmd`, `Desinstaller.cmd` et `patch.ps1` de ce dossier sont les sources des lanceurs. Pour installer une version, utilisez les lanceurs du ZIP décompressé avec son manifeste.
+
+## Corriger un dialogue
+
+1. Cherchez la réplique dans `dev/catalogue-local.json`. Ce fichier de consultation contient le numéro, la scène, le personnage quand il est renseigné, le texte anglais et le français du patch de référence.
+2. Dans `corrections.json` à la racine du dépôt, associez le numéro `id` au nouveau texte français complet. Conservez les variables et les balises dans le même ordre. En JSON, un retour à la ligne s’écrit `\n`.
+3. Construisez le ZIP avec la commande ci-dessous. Pour reproduire la version publiée, laissez `corrections.json` vide avec ses deux accolades et gardez les autres fichiers intacts.
+
+Exemple de correction à remplacer par votre texte
+
+```json
+{
+  "8209": "Ah-ha! Bien dit !"
+}
+```
+
+```powershell
+python -X utf8 dev/atelier.py construire
+```
+
+La commande vérifie que les langues officielles restent intactes. Elle crée un ZIP dans `Sorties`, sans modifier votre installation. Elle indique si les fichiers reconstruits sont identiques à ceux du ZIP publié. Les dates et la compression de l’archive peuvent varier. Si vous reconstruisez le même manifeste, le ZIP local correspondant est remplacé.
+
+Le catalogue de consultation reste celui de la version publiée. Les corrections par numéro concernent les textes Adventure Creator. Certains textes propres aux scènes ont une copie distincte dans le module.
+
+## Autres modifications
+
+- **Courriels et journal** — Modifiez `dev/mail/EmailData_FR.txt` ou `dev/mail/journal.fr`, puis lancez `python -X utf8 dev/mail/build.py` avant de reconstruire le ZIP. Conservez les identifiants, les séparateurs et les balises.
+- **Bannière du générique** — Remplacez `dev/art/FrenchCredits.png` en gardant la transparence et les proportions, puis reconstruisez le ZIP.
+- **Menu, textes de scène et code Unity** — Suivez le [guide du module](runtime/README.md). La recompilation nécessite le SDK .NET 8. La reconstruction avancée du code intermédiaire utilise aussi Mono.Cecil.
+- **Lettrage des visuels** — Les [scripts de dessin](qa/visuels/README.md) reconstruisent les images depuis les textures de votre jeu. Recompilez ensuite le module qui embarque les différences de pixels.
+
+Gardez les extractions locales sur votre ordinateur. Le fichier `.gitignore` exclut notamment le catalogue, les DLL, les images extraites, les corrections personnelles et les archives de travail. Avant de proposer un changement, vérifiez les fichiers inclus dans votre commit.
