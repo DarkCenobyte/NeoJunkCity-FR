@@ -1,8 +1,11 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.4 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.5 alpha   /   Windows, édition Steam 1.b
 
-La version 0.8.4 corrige plusieurs répliques et reprend les polices
-de la version anglaise. Les dialogues retrouvent leur lettrage en pixels.
+Dans la narration jaune, la 0.8.5 relève les accents qui touchaient
+leur lettre, notamment le circonflexe du « ô » de « détrôner ». Cette
+retouche conserve les largeurs des lettres et les textes de la 0.8.4.
+Elle s’applique au français uniquement.
+
 Le patch complète la police Electronic Highway Sign avec les caractères
 nécessaires au français, dessinés dans le même style.
 Il ajoute aussi aux deux variantes de FutilePro_TMP les ligatures Œ et œ,

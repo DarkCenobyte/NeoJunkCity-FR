@@ -81,6 +81,7 @@ namespace NJC {
     if(lastLanguage==-2)SceneManager.sceneLoaded+=Loaded;
     bool again=pending || language!=lastLanguage;
     RefreshWins(language);
+    if(language!=9)RaisedMarks.Restore();
     HighwaySpacing.Refresh(language==9);
     FrenchGlyphs.Refresh(language==9);
     pending=false;lastLanguage=language;

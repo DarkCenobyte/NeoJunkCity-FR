@@ -32,6 +32,7 @@ word=method('Word',[0,2,14,14,8])
 refresh=method('Refresh',[0,1,1,8])
 artwork=method('Artwork',[0,2,1,28,8])
 victory=method('Victory',[0,2,1,28,8])
+narration=method('Narration',[0,3,1,28,8,14])
 language=bytes([40])+u(100686865)
 rows=[
  (1,260,906,struct.pack('<HII',41*4+2,name('FrenchCredits'),name('NJC'))),
@@ -65,6 +66,12 @@ def inject(rid,at,extra,branches=()):
  wr(tables,src.row(rid)-m-108,rva(len(b)))
  b.extend(body[:h+at]+extra+body[h+at:]);pad(b,4)
 # Insert just after loading the original label or dialogue, before the native lookup.
+# JuiceText.NarratorFontFor has just fetched the original runtime font.
+# Pass a duplicate, the language local and the source string, keeping the
+# original reference on the stack for the normal coverage and fallback checks.
+body,h,eh=src.body(8743)
+assert h==12 and not eh and body[h+0x48]==0x6f and body[h+0x4d]==0x0b
+inject(8743,0x4d,bytes([0x25,0x06,0x02])+narration)
 inject(1141,0x29,bytes.fromhex('027ba003000406')+label)
 inject(18861,6,bytes.fromhex('027b36440004')+language+speech)
 inject(2786,0x16,language+chat)

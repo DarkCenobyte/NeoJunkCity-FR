@@ -6,7 +6,7 @@ try {
  $csc=Join-Path (Split-Path (Get-Command dotnet).Source) ('sdk\'+(dotnet --version)+'\Roslyn\bincore\csc.dll')
  python -B words.py
  if($LASTEXITCODE){throw "Words failed"}
- dotnet $csc /nologo /target:library /nostdlib /deterministic /optimize /out:../runtime/out/Managed/NJCFrenchCredits.dll $refs /resource:Pixels.bin,NJC.Pixels FrenchCredits.cs Local.cs Glyphs.cs Words.g.cs Artwork.cs
+ dotnet $csc /nologo /target:library /nostdlib /deterministic /optimize /out:../runtime/out/Managed/NJCFrenchCredits.dll $refs /resource:Pixels.bin,NJC.Pixels FrenchCredits.cs Local.cs Glyphs.cs Words.g.cs Artwork.cs Narration.cs
  if($LASTEXITCODE){throw 'Compilation failed'}
  python hook.py
  if($LASTEXITCODE){throw 'Hook failed'}

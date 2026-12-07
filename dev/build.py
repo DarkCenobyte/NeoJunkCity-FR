@@ -3,6 +3,7 @@ from speech import D, P, obj, read, string, int4, json, struct, re
 from pathlib import Path
 import gzip, hashlib, unicodedata
 
+import narrator85
 def original(path):
  backup=D.parent/'NJC-FR-originaux'/Path(path).name
  return (backup if backup.is_file() else D/path).read_bytes()
@@ -35,16 +36,21 @@ def resource_edits(b,fr,a):
  pad=(-n-grow)%8
  changes.append((o+n,(-n)%8,bytes(pad)))
  shift=grow+pad-(-n)%8
+ font_start,font_shift=narrator85.edits(b,rows,changes)
  for id,c,start,l,pos in rows:
-  if start>o:changes.append((pos+8,8,struct.pack('<q',struct.unpack_from('<q',b,pos+8)[0]+shift)))
- changes.append((24,8,struct.pack('>Q',len(b)+shift)))
+  amount=(shift if start>o else 0)+(font_shift if start>font_start else 0)
+  if amount:changes.append((pos+8,8,struct.pack('<q',struct.unpack_from('<q',b,pos+8)[0]+amount)))
+ changes.append((24,8,struct.pack('>Q',len(b)+shift+font_shift)))
  return sorted(changes)
 def patch_edits(src,edits):
  pos=0
  for off,n,data in edits:
   assert off>=pos
   if off>pos:yield (pos,off-pos)
-  if data:yield data
+  if isinstance(data,narrator85.FontData):
+   for part in match(src[off:off+n],data):
+    yield (off+part[0],part[1]) if isinstance(part,tuple) else part
+  elif data:yield data
   pos=off+n
  if pos<len(src):yield (pos,len(src)-pos)
 def match(src,dst):
@@ -80,6 +86,7 @@ def check_resource(src,dst,fr,a):
  old=list(obj(src));new=list(obj(dst));assert len(old)==len(new)
  for (id,c,o,n,_),(id2,c2,o2,n2,_) in zip(old,new):
   assert (id,c)==(id2,c2) and o2%8==0
+  if id==narrator85.FONT_ID:narrator85.verify(src[o:o+n],dst[o2:o2+n2]);continue
   if id!=14062:assert src[o:o+n]==dst[o2:o2+n2];continue
   v=dst[o2:o2+n2];rows=list(read(v));assert len(rows)==len(a)
   for x,y in zip(a,rows):
