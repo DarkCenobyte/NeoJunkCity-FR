@@ -15,8 +15,8 @@ from speech import obj, read
 
 DEV = Path(__file__).resolve().parent
 ROOT = DEV.parent
-ZIP = ROOT / 'Neo-Junk-City-FR-0.8.3-alpha.zip'
-SHA = '234bccc492f685836f8f293b72fd94426dd9df6c9f3251ada84fc74c8f70cf6e'
+ZIP = ROOT / 'Neo-Junk-City-FR-0.8.4-alpha.zip'
+SHA = 'd03a043ac0675684c648efad6e89478c151a640ef58d894aa03e37e1ec11a74a'
 
 
 def check(ok, message):
@@ -73,7 +73,7 @@ def catalogue(data):
 
 
 def sources():
-    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 0.8.3 alpha')
+    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 0.8.4 alpha')
     with zipfile.ZipFile(ZIP) as z:
         entries = json.loads(z.read('Patch-FR/manifest.json'))
         for item in entries:
@@ -95,6 +95,8 @@ def prepare():
             files['catalogue-local.json'] = encode([
                 dict(id=r['id'], scene=r['scene'], personnage=r['who'],
                      anglais=r['en'], francais=r['langs'][-1]) for r in rows])
+        elif name == 'sharedassets0.assets':
+            continue  # Regenerated directly from the original by font84.py.
         elif name == 'StreamingAssets/FrenchCredits.png':
             files['art/FrenchCredits.png'] = data
         elif name.startswith('StreamingAssets/'):
@@ -105,7 +107,7 @@ def prepare():
     lines = ['|'.join((x['key'], x['name'], x['description'].replace('\n', r'\n'))) for x in journal]
     files['mail/journal.fr'] = ('\n'.join(lines) + '\n').encode()
     base = expand((DEV / 'base.njc').read_bytes(), b.original('Managed/Assembly-CSharp.dll'))
-    check(b.digest(base) == 'b3e23fd7a278cadcc9a36ea7ab4e60c1c6c68a7726fd52863c82962700a8e5f5',
+    check(b.digest(base) == '5d349e936fa5787387c93193e0b1eeed51e76bcbff52cb282ca3124e5537c8e9',
           'Base du module incorrecte')
     files['credits/base.dll'] = base
     for name, data in files.items():

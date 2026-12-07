@@ -19,7 +19,7 @@ veux changer l’emplacement du bouton.
 ## Retoucher le module français
 
 La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
-de travail dans le module du patch 0.8.3 alpha. Le script lit les données
+de travail dans le module du patch 0.8.4 alpha. Le script lit les données
 de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
 
 * `dev/credits/scene.json` contient les textes propres à certaines scènes.
@@ -31,7 +31,7 @@ de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
   dans [visuels](../qa/visuels/) permettent de les redessiner.
 
 Dans `dev/credits`, les sources C# gèrent l’affichage des graphismes
-(`Artwork.cs`), les caractères de secours (`Glyphs.cs`), les textes
+(`Artwork.cs`), les caractères supplémentaires (`Glyphs.cs`), les textes
 de scène (`Local.cs`) et la bannière du générique (`FrenchCredits.cs`).
 Pour changer uniquement l’image de la bannière, remplace le PNG préparé
 dans `dev/art`. Le jeu en conserve les proportions. Le rapport 3:1 est
@@ -70,6 +70,21 @@ SHA-256 du fragment anglais en UTF-8, espaces compris. Le programme
 retrouve ces fragments dans les méthodes énumérées par `methods.txt`.
 Les fichiers locaux `plan.json` et `review-tables.txt` contiennent des
 textes du jeu et doivent rester privés.
+
+Le français reste à l’indice 9 pour les textes et les changements de langue.
+Pour la typographie, `Program.cs` lui applique les réglages anglais (indice 0)
+dans sept méthodes. Cela couvre notamment les dialogues, les groupes de
+taille, les noms de profil et les effets des courses et des combats.
+Le contrôle `--verify` vérifie les sept branchements et teste en mémoire
+les indices de police, les groupes de taille et la préférence pour la police
+Futile. Le complément de caractères dans `sharedassets0.assets` est distinct
+de cette DLL. Le rendu final reste à contrôler dans le jeu.
+
+Pour les deux variantes bitmap de FutilePro_TMP, `Glyphs.cs` ajoute en
+mémoire les ligatures Œ et œ, les guillemets français, les tirets demi-cadratin
+et cadratin et le point médian. Les dessins occupent une zone libre des deux
+atlas de la version 1.b. Les entrées ajoutées sont retirées quand le joueur
+repasse dans une langue officielle.
 
 Avec les sources fournies, les deux empreintes doivent correspondre.
 La sortie de cette étape est encore intermédiaire. Relance

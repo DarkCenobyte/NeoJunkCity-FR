@@ -55,7 +55,8 @@ $save=Join-Path $root 'NJC-FR-originaux'
 $install=$Action -eq 'Installer'
 if (Get-Process -Name 'Neo Junk City' -ErrorAction SilentlyContinue) {throw 'Ferme Neo Junk City avant de continuer.'}
 $entries=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$allowed=@('resources.assets','level0','Managed/Assembly-CSharp.dll','StreamingAssets/EmailData_FR.txt','StreamingAssets/French.json','StreamingAssets/FrenchCredits.png','Managed/NJCFrenchCredits.dll')
+$originals=@('resources.assets','level0','Managed/Assembly-CSharp.dll','sharedassets0.assets')
+$allowed=$originals+@('StreamingAssets/EmailData_FR.txt','StreamingAssets/French.json','StreamingAssets/FrenchCredits.png','Managed/NJCFrenchCredits.dll')
 if ($entries.Count -ne $allowed.Count) {throw 'Manifeste incomplet.'}
 if ($install -and (Test-Path -LiteralPath $save)) {throw "Le dossier $save existe déjà. Si le patch est installé, désinstalle-le avant toute nouvelle installation."}
 $stage=Join-Path $root ('NJC-FR-travail-'+[guid]::NewGuid().ToString('N'))
@@ -63,7 +64,7 @@ $jobs=@()
 for ($i=0;$i -lt $entries.Count;$i++) {
  $e=$entries[$i]
  $leaf=[IO.Path]::GetFileName($allowed[$i])
- if ($e.path -cne $allowed[$i] -or $e.delta -cne ($leaf+'.njc') -or ([bool]$e.before -ne ($i -lt 3))) {throw 'Manifeste invalide.'}
+ if ($e.path -cne $allowed[$i] -or $e.delta -cne ($leaf+'.njc') -or ([bool]$e.before -ne ($i -lt $originals.Count))) {throw 'Manifeste invalide.'}
  $src=Join-Path $data $e.path
  $old=Join-Path $save $leaf
  if ($install) {

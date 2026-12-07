@@ -49,12 +49,39 @@ namespace NJC {
    saved.Add(new Replacement {g=g,source=s,translated=f});
    Write(g,f);
   }
+  // A comma descends 225 units below the baseline. Accented capitals
+  // reach 1414 units above it. The original 1425-unit pitch can overlap.
+  // Keep the English pitch outside French, including after a language switch.
+  static class HighwaySpacing {
+   static readonly Dictionary<TMP_FontAsset,float> original=new Dictionary<TMP_FontAsset,float>();
+   public static void Refresh(bool french){
+    foreach(var f in new List<TMP_FontAsset>(original.Keys))if(!f)original.Remove(f);
+    foreach(var f in Resources.FindObjectsOfTypeAll<TMP_FontAsset>()){
+     if(!f || f.name!="Electronic Highway Sign SDF")continue;
+     var face=f.faceInfo;
+     float height;
+     if(french){
+      if(original.ContainsKey(f))continue;
+      original[f]=face.lineHeight;
+      height=face.lineHeight+face.pointSize*0.21f;
+     }else{
+      if(!original.TryGetValue(f,out height))continue;
+      original.Remove(f);
+     }
+     face.lineHeight=height;
+     f.faceInfo=face;
+     foreach(var text in Resources.FindObjectsOfTypeAll<TMP_Text>())
+      if(text && text.font==f && text.gameObject.scene.IsValid())text.SetAllDirty();
+    }
+   }
+  }
   public static void Refresh(int language) {
    if(!pending && language==lastLanguage && (rescan<0 || Time.frameCount<rescan))return;
    try {
     if(lastLanguage==-2)SceneManager.sceneLoaded+=Loaded;
     bool again=pending || language!=lastLanguage;
     RefreshWins(language);
+    HighwaySpacing.Refresh(language==9);
     FrenchGlyphs.Refresh(language==9);
     pending=false;lastLanguage=language;
     rescan=again && language==9 ? Time.frameCount+12 : -1;

@@ -1,6 +1,6 @@
 # Reconstruire la VF de Neo Junk City
 
-Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.3-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
+Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.4-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
 
 ## Préparer les données locales
 
@@ -13,7 +13,7 @@ Neo Junk City/
   Neo Junk City.exe
   Neo Junk City_Data/
   NeoJunkCity-FR/
-    Neo-Junk-City-FR-0.8.3-alpha.zip
+    Neo-Junk-City-FR-0.8.4-alpha.zip
     dev/
       atelier.py
 ```
@@ -49,6 +49,14 @@ python -X utf8 dev/atelier.py construire
 La commande vérifie que les langues officielles restent intactes. Elle crée un ZIP dans `Sorties`, sans modifier votre installation. Elle indique si les fichiers reconstruits sont identiques à ceux du ZIP publié. Les dates et la compression de l’archive peuvent varier. Si vous reconstruisez le même manifeste, le ZIP local correspondant est remplacé.
 
 Le catalogue de consultation reste celui de la version publiée. Les corrections par numéro concernent les textes Adventure Creator. Certains textes propres aux scènes ont une copie distincte dans le module.
+
+## Polices
+
+Le français utilise les réglages de la VO. Dans `sharedassets0.assets`, le script `font84.py` complète la police Electronic Highway Sign intégrée au jeu. Il compose les lettres accentuées à partir des capitales originales et dessine les signes manquants sur la même grille. Les caractères ajoutés sont disponibles partout où le jeu emploie cette police partagée. Les lettres anglaises conservent leurs tracés et leurs largeurs. Le ZIP distribue uniquement les différences et le désinstalleur restaure le fichier original.
+
+Le module augmente légèrement l’interligne de cette police en français pour séparer les accents des virgules et cédilles de la ligne précédente. Il complète aussi les deux variantes bitmap de FutilePro en mémoire, le temps que le français soit actif.
+
+Pour reproduire cette modification, la commande `construire` suffit. Elle vérifie aussi que tous les autres objets de ce fichier Unity restent identiques.
 
 ## Autres modifications
 

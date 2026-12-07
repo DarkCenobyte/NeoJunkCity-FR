@@ -75,10 +75,21 @@ foreach(var (type,name) in new[]{("WarJournal","LoadTranslationsForCurrentLangua
         I.Create(Dup),CallM(Ref("File::Exists(System.String)")),I.Create(Brfalse,missing),
         CallM(Ref("File::ReadAllText(System.String)")),I.Create(Br,parse),missing,I.Create(Ret));
 }
-// Use the same font, spacing and fit as German without changing actual language events or text.
-foreach(var (type,name) in new[]{("DynamicFontLanguage","ResolveFontLanguageIndex"),("LocalizedTextSizeGroup","AppliesTo"),("JuiceFontSet","FontForLanguage")}){
+// Reuse each English style at its point of selection. Never redirect the
+// actual language, change notifications, translated strings or profile data.
+foreach(var (type,name,index) in new[]{
+    ("DynamicFontLanguage","ResolveFontLanguageIndex",0),
+    ("LocalizedTextSizeGroup","AppliesTo",0),
+    ("JuiceFontSet","FontForLanguage",0),
+    ("ProfileNameFontLanguage","TryGetEntryFont",0),
+    ("ProfileNameFontLanguage","ApplyFontToText",1),
+    ("RaceJuice","IsFutileLanguage",0),
+    ("ShootoutJuice","IsFutileLanguage",0)
+}){
     var m=Method(type,name);
-    Head(m,I.Create(Ldarg_1),K(FR),I.Create(Bne_Un,m.Body.Instructions.First()),K(4),I.Create(Starg,m.Parameters[0]));
+    var p=m.Parameters[index];
+    if(p.ParameterType.MetadataType!=MetadataType.Int32) throw new InvalidDataException(m.FullName);
+    Head(m,I.Create(Ldarg,p),K(FR),I.Create(Bne_Un,m.Body.Instructions.First()),K(0),I.Create(Starg,p));
 }
 ReturnIfFrench(Method("ProfileNameLanguages","UsesCaseToggle"),Ldarg_0,K(1));
 

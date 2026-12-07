@@ -42,6 +42,25 @@ static class Verify {
     } else {Need(old.RVA==m.RVA,"unexpected move "+old);same++;}
   }
   Console.WriteLine($"Validated {entries.Count} edited method bodies and {same} unchanged RVAs.");
+  // Check the exact French-only redirect in the compact DLL, including selectors
+  // which require live Unity objects. English and every other index fall through.
+  foreach(var (type,name,index,load) in new[]{
+    ("DynamicFontLanguage","ResolveFontLanguageIndex",0,Ldarg_1),
+    ("LocalizedTextSizeGroup","AppliesTo",0,Ldarg_1),
+    ("JuiceFontSet","FontForLanguage",0,Ldarg_1),
+    ("ProfileNameFontLanguage","TryGetEntryFont",0,Ldarg_1),
+    ("ProfileNameFontLanguage","ApplyFontToText",1,Ldarg_2),
+    ("RaceJuice","IsFutileLanguage",0,Ldarg_0),
+    ("ShootoutJuice","IsFutileLanguage",0,Ldarg_0)
+  }){
+    var m=Method(type,name);
+    var il=m.Body.Instructions;
+    Need(il[0].OpCode==load && (il[1].OpCode==Ldc_I4_S||il[1].OpCode==Ldc_I4) &&
+      Convert.ToInt32(il[1].Operand)==9 && (il[2].OpCode==Bne_Un_S||il[2].OpCode==Bne_Un) &&
+      il[2].Operand==il[5] && il[3].OpCode==Ldc_I4_0 &&
+      (il[4].OpCode==Starg_S||il[4].OpCode==Starg) && il[4].Operand==m.Parameters[index],
+      "French typography redirect "+m);
+  }
   // In-memory test doubles only. Keep the native index switch, normalization,
   // optionsData assignment and lookup logic. Substitute Unity's engine getters
   // and do not permit any write to the game's preference or save directories.
@@ -113,6 +132,19 @@ static class Verify {
   object Static(string type,string name,params object[] p)=>Invoke(type,name,null,p);
   void Put(string type,string name,object obj,object value)=>T(type).GetField(name,Any).SetValue(obj,value);
   var managerObj=Blank("AC.RuntimeLanguages");
+  var dynamicFont=Blank("DynamicFontLanguage");
+  var sizeGroup=Blank("LocalizedTextSizeGroup");
+  for(int i=0;i<=9;i++){
+   int style=i==9?0:i;
+   Need((int)Invoke("DynamicFontLanguage","ResolveFontLanguageIndex",dynamicFont,i)==style,"font index "+i);
+   for(int group=0;group<=9;group++){
+    Put("LocalizedTextSizeGroup","languageIndex",sizeGroup,group);
+    Need((bool)Invoke("LocalizedTextSizeGroup","AppliesTo",sizeGroup,i)==(group==style),"size group "+group+" for "+i);
+   }
+   foreach(var type in new[]{"RaceJuice","ShootoutJuice"})
+    Need((bool)Static(type,"IsFutileLanguage",i)==(style is 0 or 2 or 3 or 4),type+" preferred font "+i);
+  }
+  Console.WriteLine("Seven typography selectors checked. Font indices, size groups and race/combat preferences passed for all languages.");
   var opts=Blank("AC.OptionsData");
   var button=Blank("LanguageButton");
   var langs=(IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(T("AC.Language")));

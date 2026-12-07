@@ -96,12 +96,16 @@ def package(fr,dest,a):
             'StreamingAssets/French.json':P/'mail/French.json',
             'StreamingAssets/FrenchCredits.png':P/'art/FrenchCredits.png',
             'Managed/NJCFrenchCredits.dll':P/'runtime/out/Managed/NJCFrenchCredits.dll'}
- for path in ['resources.assets','level0','Managed/Assembly-CSharp.dll',*additions]:
+ for path in ['resources.assets','level0','Managed/Assembly-CSharp.dll','sharedassets0.assets',*additions]:
   new=path in additions
   src=b'' if new else original(path)
   if path=='resources.assets':
    patch,dst,n=delta(src,patch_edits(src,resource_edits(src,fr,a)))
    check_resource(src,dst,fr,a)
+  elif path=="sharedassets0.assets":
+   import font84
+   patch,dst,n=delta(src,font84.operations(src,obj,patch_edits,match))
+   font84.verify(src,dst,obj)
   else:
    target=additions.get(path,P/'runtime/out'/path).read_bytes()
    patch,dst,n=delta(src,match(src,target))

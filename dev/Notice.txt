@@ -1,8 +1,13 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.3 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.4 alpha   /   Windows, édition Steam 1.b
 
-La version 0.8.3 corrige une phrase de la narration au début du jeu.
-Les autres textes et les graphismes de la version 0.8.2 sont inchangés.
+La version 0.8.4 corrige plusieurs répliques et reprend les polices
+de la version anglaise. Les dialogues retrouvent leur lettrage en pixels.
+Le patch complète la police Electronic Highway Sign avec les caractères
+nécessaires au français, dessinés dans le même style.
+Il ajoute aussi aux deux variantes de FutilePro_TMP les ligatures Œ et œ,
+les guillemets français, deux tirets et le point médian. Ces ajouts se
+font en mémoire quand le français est sélectionné.
 
 Cette version reste en alpha pendant ma relecture et mes tests en jeu.
 Vous pouvez déjà l’essayer et signaler une erreur, un texte coupé ou un
@@ -56,7 +61,7 @@ automatique. Le patch ne convertit pas les textes déjà enregistrés.
 RETOUR À LA VERSION D'ORIGINE
 
 Sélectionne d'abord une langue officielle dans le jeu, puis quitte-le.
-Lance Desinstaller.cmd. Le script restaure les trois originaux locaux
+Lance Desinstaller.cmd. Le script restaure les quatre originaux locaux
 et retire les quatre fichiers ajoutés après vérification de leurs empreintes.
 Il ne modifie aucune sauvegarde.
 
@@ -71,15 +76,19 @@ aussi le dossier NJC-FR-travail pour faciliter la récupération.
 
 CONTENU
 
-Le patch reconstruit resources.assets, level0 et Managed/Assembly-CSharp.dll
-à partir des fichiers présents sur la machine. Il ajoute EmailData_FR.txt,
-French.json et FrenchCredits.png dans StreamingAssets, ainsi que le module
-NJCFrenchCredits.dll dans Managed. Les fichiers .njc contiennent des
-instructions de copie et les données nouvelles, compressées.
+Le patch reconstruit resources.assets, level0, Managed/Assembly-CSharp.dll
+et sharedassets0.assets à partir des fichiers présents sur la machine.
+Il ajoute EmailData_FR.txt, French.json et FrenchCredits.png dans
+StreamingAssets, ainsi que le module NJCFrenchCredits.dll dans Managed.
+Les fichiers .njc contiennent des instructions de copie et les données
+nouvelles, compressées.
 
 Les langues officielles sont conservées. Chaque texte Adventure Creator
 garde son identifiant, son emplacement et ses commandes d'animation.
-Les réglages typographiques du français reprennent ceux de l'allemand.
+Les polices du français reprennent celles de l'anglais. L'interligne des
+dialogues est un peu plus grand en français pour laisser la place aux
+accents. Les signes ajoutés à Electronic Highway Sign sont disponibles
+dans toutes les langues qui utilisent cette police partagée.
 Le minutage des scènes reste celui du jeu. La durée d'affichage peut varier
 avec la longueur du texte.
 
