@@ -1,8 +1,8 @@
 # Neo Junk City en français
 
-**Patch non officiel de DarkCenobyte · 0.8.5 alpha · Windows, version Steam 1.b**
+**Patch non officiel de DarkCenobyte · 0.8.6 alpha · Windows, version Steam 1.b**
 
-**[Télécharger le patch 0.8.5 alpha](https://github.com/DarkCenobyte/NeoJunkCity-FR/raw/refs/heads/master/Neo-Junk-City-FR-0.8.5-alpha.zip)** · [Signaler un problème](https://github.com/DarkCenobyte/NeoJunkCity-FR/issues)
+**[Télécharger le patch 0.8.6 alpha](https://github.com/DarkCenobyte/NeoJunkCity-FR/raw/refs/heads/master/Neo-Junk-City-FR-0.8.6-alpha.zip)** · [Signaler un problème](https://github.com/DarkCenobyte/NeoJunkCity-FR/issues)
 
 ![Bannière du générique de la traduction française par DarkCenobyte, avec l’aide de ChatGPT](banniere.png)
 
@@ -10,7 +10,7 @@ C’est ma propre traduction française de *Neo Junk City*. ChatGPT a fait la tr
 
 **Je considère cette version comme une alpha tant que je n’ai pas terminé ma relecture et mes tests.** Si vous avez envie de l’essayer dès maintenant, vous êtes les bienvenus ! Il peut encore rester des contresens, des maladresses ou des textes qui débordent.
 
-**Nouveauté de la 0.8.5** — Dans la narration jaune, certains accents touchaient la lettre au point que le « ô » de « détrôner » ressemblait à un 8. Le patch les remonte d’un cran en conservant le dessin et la largeur des lettres. Les textes sont inchangés depuis la [0.8.4](https://github.com/DarkCenobyte/NeoJunkCity-FR/tree/v0.8.4-alpha).
+**Nouveautés de la 0.8.6** — Cette version retouche 14 répliques après de nouveaux essais en jeu. Elle affine notamment le parler de Spinner et des garagistes, et harmonise la façon dont les Busters 64 et 1024 se présentent. Les polices et les visuels restent ceux de la [0.8.5](https://github.com/DarkCenobyte/NeoJunkCity-FR/tree/v0.8.5-alpha).
 
 Si vous avez déjà installé une version du patch, **désinstallez-la avec son propre désinstalleur avant d’extraire le nouveau ZIP**.
 
@@ -35,7 +35,7 @@ J’ai essayé de conserver les nuances du personnage. Kitty peut prendre un ton
 Il faut posséder le jeu. Le ZIP contient les différences à appliquer à vos fichiers et les ajouts français. L’installation vérifie la version des fichiers avant de les modifier. Vous n’avez besoin ni de Python ni des outils de développement.
 
 1. Fermez le jeu. Si un autre patch ou une ancienne version est installé, désinstallez-le avec ses propres outils.
-2. Téléchargez le **[ZIP du patch](https://github.com/DarkCenobyte/NeoJunkCity-FR/raw/refs/heads/master/Neo-Junk-City-FR-0.8.5-alpha.zip)**. Dans Steam, faites un clic droit sur le jeu, puis choisissez **Gérer → Parcourir les fichiers locaux**.
+2. Téléchargez le **[ZIP du patch](https://github.com/DarkCenobyte/NeoJunkCity-FR/raw/refs/heads/master/Neo-Junk-City-FR-0.8.6-alpha.zip)**. Dans Steam, faites un clic droit sur le jeu, puis choisissez **Gérer → Parcourir les fichiers locaux**.
 3. Extrayez le ZIP à cet endroit. Le dossier `Patch-FR` doit se trouver à côté de `Neo Junk City.exe`.
 4. Ouvrez `Patch-FR` et lancez `Installer.cmd`. Gardez ce dossier et la sauvegarde des fichiers d’origine `NJC-FR-originaux`.
 5. Lancez le jeu et choisissez **Français** en bas à droite de l’écran titre.
