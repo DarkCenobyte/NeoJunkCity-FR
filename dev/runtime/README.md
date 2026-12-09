@@ -19,7 +19,7 @@ veux changer l’emplacement du bouton.
 ## Retoucher le module français
 
 La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
-de travail dans le module du patch 0.8.9 alpha. Le script lit les données
+de travail dans le module du patch 0.8.10 alpha. Le script lit les données
 de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
 
 * `dev/credits/scene.json` contient les textes propres à certaines scènes.
@@ -111,3 +111,11 @@ Cela couvre aussi le changement de langue avec le panneau ouvert.
 Une modification du texte dans le catalogue suffit donc pour le mettre à jour.
 Les autres langues suivent le code du jeu, qui sert également de solution
 de repli si la traduction est indisponible.
+
+## Alerte du combat musical
+
+Dans la scène OneNoteSong, le libellé NoCover pointe vers la ligne 15520,
+absente du catalogue de la version 1.b. Le module applique la traduction
+locale à l’affichage en français. Pour la modifier, recherche « groove »
+dans `dev/credits/scene.json` après la préparation, modifie le champ `fr`
+de l’entrée de type `label`, puis recompile le module comme indiqué plus haut.

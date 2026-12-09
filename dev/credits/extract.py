@@ -1,4 +1,4 @@
-"""Recover editable scene entries and graphics from the local 0.8.9 alpha module.
+"""Recover editable scene entries and graphics from the local 0.8.10 alpha module.
 
 Read the PE metadata without loading or executing the game. This decoder is
 specific to the release module produced by build.ps1, not a general IL reader.
@@ -21,8 +21,8 @@ def decode():
     img = Image(RUNTIME / 'out/Managed/NJCFrenchCredits.dll')
     data = img.b
     check(hashlib.sha256(data).hexdigest() ==
-          'd6ffc0206cbbddf0d748d053c2983abbbfa0f775ddbe0a1d8086e2e40716a4ae',
-          'Le module attendu est celui du patch 0.8.9 alpha non modifié.')
+          '5050b0e74cf70f78e0572a68f723a31602aa8cf3c6b46c052a95ba26537672f1',
+          'Le module attendu est celui du patch 0.8.10 alpha non modifié.')
     def stream(name):
         return img.meta + rd(data, img.meta + img.streams[name])
     def string(token):
@@ -37,7 +37,7 @@ def decode():
     check(data[pos:pos+10] == b'LoadWords\0', 'Méthode de traduction absente')
     body, header, _ = img.body(17)
     code = body[header:]
-    check(code[-1] == 0x2a and len(code) == 114*20+1, 'Code inattendu')
+    check(code[-1] == 0x2a and len(code) == 115*20+1, 'Code inattendu')
     modes = {14:'ui', 15:'speech', 16:'label', 17:'chat', 18:'word'}
     entries = []
     for pos in range(0, len(code)-1, 20):

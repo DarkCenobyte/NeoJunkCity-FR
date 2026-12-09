@@ -19,7 +19,9 @@ namespace NJC {
    return id<0 || id==2460 ? Local(speech,value,language) : value;
   }
   public static string Label(string value,int id,int language) {
-   return id<0 ? Local(label,value,language) : value;
+   // OneNoteSong/NoCover has a positive ID with no matching line in 1.b.
+   // CustomUIText still gives a real catalogue translation priority if present.
+   return id<0 || id==15520 ? Local(label,value,language) : value;
   }
   public static string Chat(string value,int language){return Local(chat,value,language);}
   public static string Word(string value,int language){return Local(word,value,language);}
