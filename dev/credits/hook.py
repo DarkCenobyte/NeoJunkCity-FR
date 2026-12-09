@@ -33,6 +33,7 @@ refresh=method('Refresh',[0,1,1,8])
 artwork=method('Artwork',[0,2,1,28,8])
 victory=method('Victory',[0,2,1,28,8])
 narration=method('Narration',[0,3,1,28,8,14])
+spacing=method('NarrationSpacing',[0,3,12,12,28,8])
 language=bytes([40])+u(100686865)
 rows=[
  (1,260,906,struct.pack('<HII',41*4+2,name('FrenchCredits'),name('NJC'))),
@@ -72,6 +73,11 @@ def inject(rid,at,extra,branches=()):
 body,h,eh=src.body(8743)
 assert h==12 and not eh and body[h+0x48]==0x6f and body[h+0x4d]==0x0b
 inject(8743,0x4d,bytes([0x25,0x06,0x02])+narration)
+# OutlineLineSpacing ends with Mathf.Max followed by its sole return.
+# Pass the computed value, font and language. The hook returns a float.
+body,h,eh=src.body(3127)
+assert h==12 and not eh and body[h+0x7b]==0x28 and body[h+0x80]==0x2a
+inject(3127,0x80,bytes([0x03])+language+spacing)
 inject(1141,0x29,bytes.fromhex('027ba003000406')+label)
 inject(18861,6,bytes.fromhex('027b36440004')+language+speech)
 inject(2786,0x16,language+chat)

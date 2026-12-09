@@ -8,7 +8,7 @@ namespace NJC {
   // The original font is cached across language changes. Keep the text itself
   // unchanged, including indices used by the typewriter and rich-text effects.
   static class RaisedMarks {
-   const string Touching="àâéèêôùûÀÂÄÉÈÊÔÖÙ";
+   const string Accented="ÀÂÄÇÉÈÊËÎÏÔÖÙÛÜàâäçéèêëîïôöùûüÿ";
    const uint Offset=0xe000;
    static TMP_FontAsset current;
    static readonly Dictionary<uint,TMP_Character> originals=new Dictionary<uint,TMP_Character>();
@@ -40,7 +40,7 @@ namespace NJC {
     if(current!=f){Restore();current=f;}
     // Request only the variants needed for this line. TMP can uppercase
     // a lowercase source after selecting the font.
-    foreach(char c in Touching){
+    foreach(char c in Accented){
      if(originals.ContainsKey(c) || (line.IndexOf(c)<0 && (!Char.IsUpper(c) || line.IndexOf(Char.ToLowerInvariant(c))<0)))continue;
      uint raised=Offset+c;
      if(!f.HasCharacter(c,false,true) || !f.HasCharacter((char)raised,false,true))continue;
@@ -51,6 +51,17 @@ namespace NJC {
      Replace(f,c,new TMP_Character(c,f,variant.glyph){scale=original.scale});
     }
    }
+  }
+
+  // The tallest accented capital reaches 1282/1024 em above the baseline.
+  // Leave room for the previous line's cedilla, including the dark outline.
+  // Keep the game's own spacing if it already exceeds this minimum.
+  public static float NarrationSpacing(float original,object font,int language){
+   var f=font as TMP_FontAsset;
+   if(language!=9 || !f || f.name!="SixtyfourTouching-Regular (Narrator, runtime)")return original;
+   var face=f.faceInfo;
+   if(face.pointSize<=0)return original;
+   return Mathf.Max(original,100f*(1.65f-face.lineHeight/face.pointSize));
   }
 
   public static void Narration(object font,int language,string line){

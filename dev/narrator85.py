@@ -1,10 +1,11 @@
 """Private narrator alternates in the original Sixtyfour Touching font (Steam 1.b)."""
 import hashlib
+import unicodedata
 from struct import pack, pack_into, unpack_from, iter_unpack
 from font84 import pad, checksum, u16, readmap
 
 FONT_ID = 2424
-LETTERS = 'àâéèêôùûÀÂÄÉÈÊÔÖÙ'
+LETTERS = 'ÀÂÄÇÉÈÊËÎÏÔÖÙÛÜàâäçéèêëîïôöùûüÿ'
 SOURCE = '30ae99a4c48b2f812b7489740bf8586b64e543480300e23ee8fa2f810b65a51a'
 
 class FontData(bytes):
@@ -62,31 +63,55 @@ def extend(src):
     names=bytearray()
     indices=bytearray()
     additions={}
+    low,high=unpack_from('>hhh',t[b'head'],38)[::2]
+    def components(char):
+        i=mapping[ord(char)]
+        g=glyf[loc[i]:loc[i+1]]
+        assert unpack_from('>h',g)[0]==-1 and (len(g)-10)%8==0
+        parts=[]
+        for flags,k,x,y in iter_unpack('>HHhh',g[10:]):
+            assert flags in (0x27,0x07)
+            parts.append((k,x,y))
+        return parts
+    def bounds(parts):
+        boxes=[]
+        for k,x,y in parts:
+            left,bottom,right,top=unpack_from('>4h',glyf,loc[k]+2)
+            boxes.append((left+x,bottom+y,right+x,top+y))
+        return tuple(op(axis) for op,axis in zip((min,min,max,max),zip(*boxes)))
     for letter in LETTERS:
         code=0xe000+ord(letter)
         gid=mapping[ord(letter)]
         assert gid>=2 and code not in mapping
-        g=glyf[loc[gid]:loc[gid+1]]
-        assert unpack_from('>h',g)[0]==-1 and (len(g)-10)%8==0
-        base_top,accent_bottom=-32768,32767
-        # Each component is a horizontal strip of the original pixel design.
-        # Move only the two upper grid rows. Confirm actual contact first.
-        for pos in range(10,len(g),8):
-            flags,component,x,y=unpack_from('>HHhh',g,pos)
-            assert flags in (0x27,0x07)
-            _,_,low,_,high=unpack_from('>5h',glyf,loc[component])
-            if y>=640:
-                accent_bottom=min(accent_bottom,y+low)
-                pack_into('>h',g,pos+6,y+128)
-            else:
-                base_top=max(base_top,y+high)
-        assert (base_top,accent_bottom)==(642,638)
-        pack_into('>h',g,8,u16(g,8)+128)
+        # Copy the normal letter in full, including its original crossbars
+        # and terminals. The accent replaces the dot on lowercase i.
+        base,mark=unicodedata.normalize('NFD',letter)
+        body=components('ı' if base=='i' else base)
+        if mark=='\u0327':
+            # Keep the game's two-step cedilla attached BELOW the intact C.
+            accent=[(k,x,y-128) for k,x,y in components(letter) if y<=0]
+            assert len(accent)==2 and bounds(accent)[3]==2
+        else:
+            # Lowercase versions isolate the marks cleanly in the top rows.
+            # One empty grid row gives 124 units of clear space because each
+            # 128-unit pixel extends two units beyond each vertical edge.
+            accent=[p for p in components(letter.lower()) if p[2]>=640]
+            shift=bounds(body)[3]+124-bounds(accent)[1]
+            assert shift%128==0
+            accent=[(k,x,y+shift) for k,x,y in accent]
+            assert bounds(accent)[1]-bounds(body)[3]==124
+        parts=body+accent
+        assert len(parts)<=u16(t[b'maxp'],28)
+        box=bounds(parts)
+        low,high=min(low,box[1]),max(high,box[3])
+        g=bytearray(pack('>5h',-1,*box))
+        for i,part in enumerate(parts):
+            g.extend(pack('>HHhh',0x27 if i+1<len(parts) else 0x07,*part))
         additions[code]=len(loc)-1
         glyf.extend(g)
         loc.append(len(glyf))
         t[b'loca'].extend(pack('>H',len(glyf)//2))
-        t[b'hmtx'].extend(t[b'hmtx'][12+2*(gid-3):14+2*(gid-3)])
+        t[b'hmtx'].extend(pack('>h',box[0]))
         name=('uni%04X'%code).encode('ascii')
         indices.extend(pack('>H',name_id))
         names.extend(bytes([len(name)])+name)
@@ -98,8 +123,10 @@ def extend(src):
     pack_into('>H',t[b'maxp'],4,total)
     t[b'cmap']=add_codes(t[b'cmap'],additions)
     pack_into('>H',t[b'OS/2'],66,max(additions))
-    pack_into('>H',t[b'OS/2'],74,1026)
-    pack_into('>h',t[b'head'],42,1026)
+    assert (low,high)==(-258,1282)
+    pack_into('>HH',t[b'OS/2'],74,high,-low)
+    pack_into('>h',t[b'head'],38,low)
+    pack_into('>h',t[b'head'],42,high)
     pack_into('>I',t[b'head'],8,0)
     # Preserve the original ascender, descender, leading and every standard
     # character mapping. Only the French narrator requests the new indices.

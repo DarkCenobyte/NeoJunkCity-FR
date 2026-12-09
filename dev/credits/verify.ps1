@@ -18,14 +18,14 @@ try {
     $call=$v.Body.Instructions[8].Operand.Resolve()
     if($call.FullName -ne 'System.Void NJC.FrenchCredits::Frame(System.Object,System.Int32,System.Object,System.Single,System.Single)'){throw 'Missing credit function'}
     if($v.Body.Instructions[1].Operand.FullName -ne 'System.Int32 AC.Options::GetLanguage()'){throw 'Language hook'}
-   }elseif($m.MetadataToken.RID -in 8743,1141,18861,20945,2786,11804,11827,11828,11833,2259,6550,18245){
+   }elseif($m.MetadataToken.RID -in 3127,8743,1141,18861,20945,2786,11804,11827,11828,11833,2259,6550,18245){
     $hooks=@($v.Body.Instructions|Where-Object {$_.OpCode.Name -eq 'call' -and $_.Operand.DeclaringType.FullName -eq 'NJC.FrenchCredits'})
     if($hooks.Count -ne 1 -or !$hooks[0].Operand.Resolve()){throw "Missing hook $m"}
-    $expected=@{8743='Narration';2259='Artwork';6550='Victory';18245='Victory'}[[int]$m.MetadataToken.RID]
+    $expected=@{3127='NarrationSpacing';8743='Narration';2259='Artwork';6550='Victory';18245='Victory'}[[int]$m.MetadataToken.RID]
     if($expected -and $hooks[0].Operand.Name -ne $expected){throw "Incorrect graphic hook $m"}
     $oi=$m.Body.Instructions;$ni=$v.Body.Instructions
     $delta=$ni.Count-$oi.Count
-    $start=@{8743=0x4d;1141=0x29;18861=6;20945=0;2786=0x16;11804=0x39;11827=0x63;11828=0x30;11833=0x0e;2259=0;6550=0x108;18245=0x2b4}[[int]$m.MetadataToken.RID]
+    $start=@{3127=0x80;8743=0x4d;1141=0x29;18861=6;20945=0;2786=0x16;11804=0x39;11827=0x63;11828=0x30;11833=0x0e;2259=0;6550=0x108;18245=0x2b4}[[int]$m.MetadataToken.RID]
     function Mapped($instruction){
      if($null -eq $instruction){return $null}
      $i=$oi.IndexOf($instruction)

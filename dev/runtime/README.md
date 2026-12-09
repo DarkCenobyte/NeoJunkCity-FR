@@ -19,7 +19,7 @@ veux changer l’emplacement du bouton.
 ## Retoucher le module français
 
 La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
-de travail dans le module du patch 0.8.6 alpha. Le script lit les données
+de travail dans le module du patch 0.8.7 alpha. Le script lit les données
 de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
 
 * `dev/credits/scene.json` contient les textes propres à certaines scènes.
@@ -86,7 +86,7 @@ et cadratin et le point médian. Les dessins occupent une zone libre des deux
 atlas de la version 1.b. Les entrées ajoutées sont retirées quand le joueur
 repasse dans une langue officielle.
 
-Le module final intervient aussi dans `JuiceText.NarratorFontFor`. Il demande à TextMeshPro les variantes de Sixtyfour Touching utiles pour la phrase affichée. Les codes privés de ces variantes restent internes à la police. Le texte lu par le jeu, les sauvegardes et le catalogue local conservent les caractères habituels.
+Le module final intervient aussi dans `JuiceText.NarratorFontFor`. Il demande à TextMeshPro les variantes de Sixtyfour Touching utiles pour la phrase affichée. Dans `NarratorMessageManager.OutlineLineSpacing`, le module réserve aussi la hauteur nécessaire aux accents et aux cédilles de la narration française. Les codes privés de ces variantes restent internes à la police. Le texte lu par le jeu, les sauvegardes et le catalogue local conservent les caractères habituels.
 
 Avec les sources fournies, les deux empreintes doivent correspondre.
 La sortie de cette étape est encore intermédiaire. Relance

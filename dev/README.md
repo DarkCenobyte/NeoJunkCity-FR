@@ -1,6 +1,6 @@
 # Reconstruire la VF de Neo Junk City
 
-Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.6-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
+Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.7-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
 
 ## Préparer les données locales
 
@@ -13,7 +13,7 @@ Neo Junk City/
   Neo Junk City.exe
   Neo Junk City_Data/
   NeoJunkCity-FR/
-    Neo-Junk-City-FR-0.8.6-alpha.zip
+    Neo-Junk-City-FR-0.8.7-alpha.zip
     dev/
       atelier.py
 ```
@@ -58,7 +58,7 @@ Le module augmente légèrement l’interligne de cette police en français pour
 
 Pour reproduire cette modification, la commande `construire` suffit. Elle vérifie aussi que tous les autres objets de ce fichier Unity restent identiques.
 
-Pour la narration jaune, `narrator85.py` ajoute dans `resources.assets` des variantes de 17 lettres de Sixtyfour Touching. Leurs accents sont décalés d’une rangée sur la grille d’origine. Les dessins habituels restent disponibles. Le module `credits/Narration.cs` sélectionne les variantes pour la narration française et rétablit les correspondances originales au changement de langue. Les textes et les largeurs des lettres restent identiques.
+Pour la narration jaune, `narrator85.py` ajoute dans `resources.assets` 31 variantes de Sixtyfour Touching. Chaque capitale accentuée reprend le dessin complet de la capitale sans accent. Une rangée vide sépare les accents supérieurs des lettres et la cédille se place sous le C. Le module `credits/Narration.cs` sélectionne ces variantes et adapte l’interligne uniquement dans la narration française. Le jeu retrouve ses caractères d’origine au changement de langue. Les textes et les largeurs des lettres restent identiques.
 
 ## Autres modifications
 
