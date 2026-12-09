@@ -1,10 +1,13 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.7 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.8 alpha   /   Windows, édition Steam 1.b
 
-Dans la narration jaune, la 0.8.7 donne aux lettres accentuées la même
+La version 0.8.8 retouche 34 répliques. Le surnom Snow Angel est conservé,
+la diffusion de Lizard reprend « to the moon » et Buster décrit un
+haut-parleur chien de garde. Les 31 interjections « Hey » deviennent « Hé ».
+
+Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
 accents et aux cédilles. Cette retouche s’applique au français uniquement.
-Les textes restent identiques à ceux de la 0.8.6.
 
 Le patch complète la police Electronic Highway Sign avec les caractères
 nécessaires au français, dessinés dans le même style.
