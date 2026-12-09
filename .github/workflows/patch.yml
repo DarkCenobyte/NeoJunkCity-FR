@@ -1,0 +1,38 @@
+name: Publier le patch français
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag à vérifier sans publier
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: patch-${{ github.ref }}
+
+jobs:
+  release:
+    if: github.repository == 'DarkCenobyte/NeoJunkCity-FR'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Vérifier le ZIP sans publier
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python3 dev/publier.py "$TAG"
+      - name: Vérifier et publier le ZIP du tag
+        if: github.event_name == 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 dev/publier.py "$GITHUB_REF_NAME" --publier

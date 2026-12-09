@@ -1,6 +1,6 @@
 # Reconstruire la VF de Neo Junk City
 
-Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.10-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
+Pour jouer, le [ZIP du patch publié dans les Releases](https://github.com/DarkCenobyte/NeoJunkCity-FR/releases) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
 
 ## Préparer les données locales
 
@@ -13,10 +13,12 @@ Neo Junk City/
   Neo Junk City.exe
   Neo Junk City_Data/
   NeoJunkCity-FR/
-    Neo-Junk-City-FR-0.8.10-alpha.zip
+    Neo-Junk-City-FR.zip
     dev/
       atelier.py
 ```
+
+Conservez le fichier `Neo-Junk-City-FR.zip` fourni à la racine du dépôt. Les outils vérifient son empreinte pour s’assurer qu’il correspond aux sources. Les archives numérotées de chaque version sont disponibles dans les Releases.
 
 Ouvrez PowerShell dans le dossier du dépôt et lancez la préparation une fois.
 
@@ -68,3 +70,14 @@ Pour la narration jaune, `narrator85.py` ajoute dans `resources.assets` 31 varia
 - **Lettrage des visuels** — Les [scripts de dessin](qa/visuels/README.md) reconstruisent les images depuis les textures de votre jeu. Recompilez ensuite le module qui embarque les différences de pixels.
 
 Gardez les extractions locales sur votre ordinateur. Le fichier `.gitignore` exclut notamment le catalogue, les DLL, les images extraites, les corrections personnelles et les archives de travail. Avant de proposer un changement, vérifiez les fichiers inclus dans votre commit.
+
+## Publier une version
+
+La branche principale conserve un seul fichier, [Neo-Junk-City-FR.zip](../Neo-Junk-City-FR.zip), pour le patch. Son [lien de téléchargement permanent](https://github.com/DarkCenobyte/NeoJunkCity-FR/raw/refs/heads/master/Neo-Junk-City-FR.zip) suit les mises à jour. Pour retrouver un désinstalleur précis, choisissez la version correspondante dans les [Releases](https://github.com/DarkCenobyte/NeoJunkCity-FR/releases).
+
+1. Préparez et testez le nouveau patch. Remplacez le ZIP fixe et mettez à jour son empreinte SHA-256 dans `dev/atelier.py`. Le premier paragraphe après l’en-tête de `Notice.txt` sert de résumé de publication.
+2. Actualisez le README et ses liens de téléchargement. Par exemple, pour le tag `v0.8.11-alpha`, le fichier de la Release s’appellera `Neo-Junk-City-FR-0.8.11-alpha.zip`.
+3. Lancez `python dev/publier.py v0.8.11-alpha` avec le bon numéro. Cette commande vérifie l’archive, la notice, l’empreinte et le lien du README en local.
+4. Publiez le commit sur `master`, puis créez et poussez son tag de version. Gardez le suffixe `-alpha` pendant les tests.
+
+À chaque nouveau tag de version, [GitHub Actions](../.github/workflows/patch.yml) crée un brouillon, y joint le ZIP numéroté, vérifie son empreinte et publie la Release. Les tags alpha, bêta et rc donnent des préversions. Une dernière vérification compare le téléchargement public au ZIP du tag. En cas d’interruption, consultez le journal de l’action avant de la relancer. Le script ne remplace jamais une pièce jointe existante.

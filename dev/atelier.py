@@ -15,7 +15,7 @@ from speech import obj, read
 
 DEV = Path(__file__).resolve().parent
 ROOT = DEV.parent
-ZIP = ROOT / 'Neo-Junk-City-FR-0.8.10-alpha.zip'
+ZIP = ROOT / 'Neo-Junk-City-FR.zip'
 SHA = 'e5c8d4389cb04f9c6a6cbf45da66da55220a69f223ffd8afac2e03f6b559b62e'
 
 
