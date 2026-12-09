@@ -93,6 +93,35 @@ assert src.body(18245)[0][12+0x2b3]==0x0c
 inject(2259,0,bytes([2,3])+artwork)
 inject(6550,0x108,bytes([0x25])+language+victory)
 inject(18245,0x2b4,bytes([8])+language+victory)
+
+# FailState_SO has fields only for languages 0..8. The controller reads the
+# getter both before translation and when refreshing an already open panel.
+# Read the requested French line directly, even on paths without a setter.
+# The 54 assets in 1.b have valid EnglishLineID values (52 distinct lines).
+# Leave all serialized fields alone. If the manager, line or translation is
+# unavailable, the original getter provides its normal English fallback.
+def fail_text():
+ tail=bytearray()
+ def branch(op,target):
+  return bytes([op])+struct.pack('b',len(tail)-target)
+ # Build backwards. A failed null check leaves its duplicate to discard.
+ tail[:0]=b'\x26'                         # pop, then native getter
+ discard=len(tail)
+ tail[:0]=b'\x2a'                         # ret translated text
+ tail[:0]=branch(0x2d,discard)            # brtrue.s if null or empty
+ tail[:0]=b'\x25\x28'+u(0x0a00014d)       # dup, String.IsNullOrEmpty
+ tail[:0]=b'\x14\x03\x6f'+u(0x06005ef2)  # line.GetTranslation(null, language)
+ tail[:0]=branch(0x2c,discard)
+ tail[:0]=b'\x25'                         # dup line
+ tail[:0]=b'\x02\x7b'+u(0x04000713)+b'\x6f'+u(0x06005643) # GetLine(EnglishLineID)
+ tail[:0]=branch(0x2c,discard)
+ tail[:0]=b'\x25\x28'+u(0x0a00014f)       # Unity object is alive
+ tail[:0]=b'\x28'+u(0x06005130)           # KickStarter.speechManager
+ tail[:0]=branch(0x33,0)                  # bne.un.s native getter
+ return bytes([3,31,9])+tail
+body,h,eh=src.body(0x7c2)
+assert h==12 and not eh and body[h:h+4]==bytes.fromhex('03175945')
+inject(0x7c2,0,fail_text())
 valid=rd(tables,8,'Q')
 for table,offset,count,row in reversed(rows):
  pos=24+4*(valid&((1<<table)-1)).bit_count()

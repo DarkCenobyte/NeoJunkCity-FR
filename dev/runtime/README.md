@@ -19,7 +19,7 @@ veux changer l’emplacement du bouton.
 ## Retoucher le module français
 
 La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
-de travail dans le module du patch 0.8.8 alpha. Le script lit les données
+de travail dans le module du patch 0.8.9 alpha. Le script lit les données
 de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
 
 * `dev/credits/scene.json` contient les textes propres à certaines scènes.
@@ -98,3 +98,16 @@ Si tu changes la DLL intermédiaire, `hook.py` doit être adapté avant
 de l’utiliser comme nouvelle base. Son contrôle d’empreinte protège
 des décalages de tables et d’instructions incompatibles. Examine les
 nouveaux décalages et les signatures avant de modifier cette vérification.
+
+## Messages de défaite
+
+Dans la version 1.b, les 54 objets de défaite possèdent chacun un identifiant
+de texte valide. Deux paires partagent un message. Le lecteur de ces objets
+revient à l’anglais pour toute langue inconnue, même si le catalogue contient
+déjà une traduction. Depuis la 0.8.9, `hook.py` complète
+`FailState_SO.GetFailStateText`. Pour le français, il lit la traduction
+associée à `EnglishLineID` dans le catalogue au moment de l’affichage.
+Cela couvre aussi le changement de langue avec le panneau ouvert.
+Une modification du texte dans le catalogue suffit donc pour le mettre à jour.
+Les autres langues suivent le code du jeu, qui sert également de solution
+de repli si la traduction est indisponible.

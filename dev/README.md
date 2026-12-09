@@ -1,6 +1,6 @@
 # Reconstruire la VF de Neo Junk City
 
-Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.8-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
+Pour jouer, le [ZIP du patch](../Neo-Junk-City-FR-0.8.9-alpha.zip) suffit. Les instructions suivantes servent à modifier la traduction ou à étudier le fonctionnement du patch.
 
 ## Préparer les données locales
 
@@ -13,7 +13,7 @@ Neo Junk City/
   Neo Junk City.exe
   Neo Junk City_Data/
   NeoJunkCity-FR/
-    Neo-Junk-City-FR-0.8.8-alpha.zip
+    Neo-Junk-City-FR-0.8.9-alpha.zip
     dev/
       atelier.py
 ```

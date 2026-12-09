@@ -1,9 +1,9 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.8 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.9 alpha   /   Windows, édition Steam 1.b
 
-La version 0.8.8 retouche 34 répliques. Le surnom Snow Angel est conservé,
-la diffusion de Lizard reprend « to the moon » et Buster décrit un
-haut-parleur chien de garde. Les 31 interjections « Hey » deviennent « Hé ».
+Le jeu affiche désormais en français les messages des 54 situations de
+défaite. Ces écrans se partagent 52 messages déjà traduits. Trois répliques
+du chapitre des DJ ont également été revues.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
