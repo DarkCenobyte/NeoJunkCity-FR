@@ -1,9 +1,9 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.10 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.11 alpha   /   Windows, édition Steam 1.b
 
-Le message rouge qui apparaît quand Buster tente de se mettre à couvert
-pendant le combat musical est désormais traduit. Deux répliques du passage
-des DJ ont aussi été corrigées.
+Cette version révise 117 textes français, dont les répliques de DJ DevilCake,
+de Max et de Zahara. Le cocktail de Zahara porte désormais le même nom,
+« Whisky Bombe », dans les dialogues, la recette, l’objectif et l’inventaire.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
