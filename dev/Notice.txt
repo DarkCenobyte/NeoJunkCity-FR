@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.14 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.15 alpha   /   Windows, édition Steam 1.b
 
-Cette relecture affine les répliques de Rocco, de Buster et de leurs interlocuteurs. Elle conserve les rappels entre les scènes, du sel dans le NanoBrew aux ordres de Mère.
+Cette édition affine le ton des personnages, harmonise les dialogues répétés et précise plusieurs termes du jeu, de la soufflerie au menu de combat à couvert.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
