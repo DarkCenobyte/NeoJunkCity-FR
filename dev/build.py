@@ -4,6 +4,7 @@ from pathlib import Path
 import gzip, hashlib, unicodedata
 
 import narrator85
+import neon819
 def original(path):
  backup=D.parent/'NJC-FR-originaux'/Path(path).name
  return (backup if backup.is_file() else D/path).read_bytes()
@@ -36,11 +37,12 @@ def resource_edits(b,fr,a):
  pad=(-n-grow)%8
  changes.append((o+n,(-n)%8,bytes(pad)))
  shift=grow+pad-(-n)%8
- font_start,font_shift=narrator85.edits(b,rows,changes)
+ # Each object contributes its growth, including padding, to all later objects.
+ shifts=[(o,shift),narrator85.edits(b,rows,changes),neon819.edits(b,rows,changes)]
  for id,c,start,l,pos in rows:
-  amount=(shift if start>o else 0)+(font_shift if start>font_start else 0)
+  amount=sum(growth for offset,growth in shifts if offset<start)
   if amount:changes.append((pos+8,8,struct.pack('<q',struct.unpack_from('<q',b,pos+8)[0]+amount)))
- changes.append((24,8,struct.pack('>Q',len(b)+shift+font_shift)))
+ changes.append((24,8,struct.pack('>Q',len(b)+sum(growth for _,growth in shifts))))
  return sorted(changes)
 def patch_edits(src,edits):
  pos=0
@@ -75,18 +77,20 @@ def match(src,dst):
  if start<len(dst):yield dst[start:]
 def delta(src,ops):
  buf=bytearray(b'NJC1');target=bytearray();literal=0
+ source=memoryview(src)
  for op in ops:
   if isinstance(op,bytes):buf+=b'L'+u(len(op))+op;target+=op;literal+=len(op)
   else:
-   i,n=op;buf+=b'C'+u(i)+u(n);target+=src[i:i+n]
+   i,n=op;buf+=b'C'+u(i)+u(n);target.extend(source[i:i+n])
  buf+=b'E'
  return gzip.compress(buf,compresslevel=9,mtime=0),bytes(target),literal
 def check_resource(src,dst,fr,a):
  assert len(dst)==struct.unpack_from('>Q',dst,24)[0]
  old=list(obj(src));new=list(obj(dst));assert len(old)==len(new)
+ fonts={narrator85.FONT_ID:narrator85.verify,neon819.FONT_ID:neon819.verify}
  for (id,c,o,n,_),(id2,c2,o2,n2,_) in zip(old,new):
   assert (id,c)==(id2,c2) and o2%8==0
-  if id==narrator85.FONT_ID:narrator85.verify(src[o:o+n],dst[o2:o2+n2]);continue
+  if id in fonts:fonts[id](src[o:o+n],dst[o2:o2+n2]);continue
   if id!=14062:assert src[o:o+n]==dst[o2:o2+n2];continue
   v=dst[o2:o2+n2];rows=list(read(v));assert len(rows)==len(a)
   for x,y in zip(a,rows):
@@ -103,7 +107,7 @@ def package(fr,dest,a):
             'StreamingAssets/French.json':P/'mail/French.json',
             'StreamingAssets/FrenchCredits.png':P/'art/FrenchCredits.png',
             'Managed/NJCFrenchCredits.dll':P/'runtime/out/Managed/NJCFrenchCredits.dll'}
- for path in ['resources.assets','level0','Managed/Assembly-CSharp.dll','sharedassets0.assets',*additions]:
+ for path in ['resources.assets','level0','Managed/Assembly-CSharp.dll','sharedassets0.assets','resources.assets.resS',*additions]:
   new=path in additions
   src=b'' if new else original(path)
   if path=='resources.assets':
@@ -113,6 +117,9 @@ def package(fr,dest,a):
    import font84
    patch,dst,n=delta(src,font84.operations(src,obj,patch_edits,match))
    font84.verify(src,dst,obj)
+  elif path=='resources.assets.resS':
+   patch,dst,n=delta(src,neon819.stream_ops(src))
+   neon819.verify_stream(src,dst)
   else:
    target=additions.get(path,P/'runtime/out'/path).read_bytes()
    patch,dst,n=delta(src,match(src,target))

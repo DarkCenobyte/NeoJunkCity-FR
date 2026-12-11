@@ -55,7 +55,7 @@ $save=Join-Path $root 'NJC-FR-originaux'
 $install=$Action -eq 'Installer'
 if (Get-Process -Name 'Neo Junk City' -ErrorAction SilentlyContinue) {throw 'Ferme Neo Junk City avant de continuer.'}
 $entries=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$originals=@('resources.assets','level0','Managed/Assembly-CSharp.dll','sharedassets0.assets')
+$originals=@('resources.assets','level0','Managed/Assembly-CSharp.dll','sharedassets0.assets','resources.assets.resS')
 $allowed=$originals+@('StreamingAssets/EmailData_FR.txt','StreamingAssets/French.json','StreamingAssets/FrenchCredits.png','Managed/NJCFrenchCredits.dll')
 if ($entries.Count -ne $allowed.Count) {throw 'Manifeste incomplet.'}
 if ($install -and (Test-Path -LiteralPath $save)) {throw "Le dossier $save existe déjà. Si le patch est installé, désinstalle-le avant toute nouvelle installation."}

@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.18 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.19 alpha   /   Windows, édition Steam 1.b
 
-Cette édition révise les dialogues, harmonise les noms et la ponctuation, et aligne les paragraphes du journal de combat sur ceux de la version anglaise du jeu.
+La relecture porte sur le registre de Buster, les dialogues du Kraken Coffee et les termes employés dans les quêtes. Les trois indications de surcadence en combat passent en français. Le lettrage de combat NeonRoad accueille la ligature de « CŒUR ».
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
@@ -65,7 +65,7 @@ automatique. Le patch ne convertit pas les textes déjà enregistrés.
 RETOUR À LA VERSION D'ORIGINE
 
 Sélectionne d'abord une langue officielle dans le jeu, puis quitte-le.
-Lance Desinstaller.cmd. Le script restaure les quatre originaux locaux
+Lance Desinstaller.cmd. Le script restaure les cinq originaux locaux
 et retire les quatre fichiers ajoutés après vérification de leurs empreintes.
 Il ne modifie aucune sauvegarde.
 
@@ -81,7 +81,7 @@ aussi le dossier NJC-FR-travail pour faciliter la récupération.
 CONTENU
 
 Le patch reconstruit resources.assets, level0, Managed/Assembly-CSharp.dll
-et sharedassets0.assets à partir des fichiers présents sur la machine.
+ainsi que sharedassets0.assets et resources.assets.resS à partir des fichiers installés.
 Il ajoute EmailData_FR.txt, French.json et FrenchCredits.png dans
 StreamingAssets, ainsi que le module NJCFrenchCredits.dll dans Managed.
 Les fichiers .njc contiennent des instructions de copie et les données
