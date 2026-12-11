@@ -112,7 +112,7 @@ var profileWords=new Dictionary<string,string>(keyboardWords){
     ["Profiles"]="Profils", ["New profile"]="Nouveau profil", ["Back"]="Retour",
     ["Current"]="Profil actuel", ["Switch"]="Changer", ["Rename"]="Renommer",
     ["Delete"]="Supprimer", ["Cancel"]="Annuler", ["Create"]="Créer",
-    ["Switch profile?"]="Changer de profil ?", ["Delete profile?"]="Supprimer le profil ?",
+    ["Switch profile?"]="Changer de profil\u00a0?", ["Delete profile?"]="Supprimer le profil\u00a0?",
     ["Create new profile"]="Créer un profil", ["Name already in use"]="Nom déjà utilisé",
     ["Max Amount of Profiles made. Remove a Profile to continue."]="Nombre maximal de profils atteint. Supprime un profil pour continuer."
 };

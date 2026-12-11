@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.17 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.18 alpha   /   Windows, édition Steam 1.b
 
-Cette édition ajoute les espaces insécables manquantes avant la ponctuation dans 17 répliques françaises.
+Cette édition révise les dialogues, harmonise les noms et la ponctuation, et aligne les paragraphes du journal de combat sur ceux de la version anglaise du jeu.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
