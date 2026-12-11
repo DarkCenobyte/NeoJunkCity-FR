@@ -1,9 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.11 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.12 alpha   /   Windows, édition Steam 1.b
 
-Cette version révise 117 textes français, dont les répliques de DJ DevilCake,
-de Max et de Zahara. Le cocktail de Zahara porte désormais le même nom,
-« Whisky Bombe », dans les dialogues, la recette, l’objectif et l’inventaire.
+Deux descriptions ont été revues, celle du chant de sirène et celle du bidon de carburant.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
