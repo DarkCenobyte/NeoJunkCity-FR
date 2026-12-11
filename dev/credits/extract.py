@@ -1,4 +1,4 @@
-"""Recover editable scene entries and graphics from the local 0.8.16 alpha module.
+"""Recover editable scene entries and graphics from the local 0.8.17 alpha module.
 
 Read the PE metadata without loading or executing the game. This decoder is
 specific to the release module produced by build.ps1, not a general IL reader.
@@ -22,7 +22,7 @@ def decode():
     data = img.b
     check(hashlib.sha256(data).hexdigest() ==
           '5050b0e74cf70f78e0572a68f723a31602aa8cf3c6b46c052a95ba26537672f1',
-          'Le module attendu est celui du patch 0.8.16 alpha non modifié.')
+          'Le module attendu est celui du patch 0.8.17 alpha non modifié.')
     def stream(name):
         return img.meta + rd(data, img.meta + img.streams[name])
     def string(token):

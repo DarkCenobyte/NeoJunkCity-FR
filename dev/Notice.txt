@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.16 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.17 alpha   /   Windows, édition Steam 1.b
 
-Cette édition corrige les échanges de Lazarus, Zahara et plusieurs Busters, ainsi que des contresens et des tournures relevés en jeu.
+Cette édition ajoute les espaces insécables manquantes avant la ponctuation dans 17 répliques françaises.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux

@@ -19,7 +19,7 @@ veux changer l’emplacement du bouton.
 ## Retoucher le module français
 
 La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
-de travail dans le module du patch 0.8.16 alpha. Le script lit les données
+de travail dans le module du patch 0.8.17 alpha. Le script lit les données
 de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
 
 * `dev/credits/scene.json` contient les textes propres à certaines scènes.
