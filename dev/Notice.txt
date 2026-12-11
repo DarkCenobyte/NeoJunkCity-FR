@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.13 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.14 alpha   /   Windows, édition Steam 1.b
 
-Cette édition révise les dialogues et les descriptions. La pince coupante porte le même nom dans l’inventaire, au poste de garde et chez Eightball. La relecture harmonise aussi le journal de combat, les grains de café et les acariens des eaux troubles. Le tutoiement et le vouvoiement suivent l’évolution des relations de Buster.
+Cette relecture affine les répliques de Rocco, de Buster et de leurs interlocuteurs. Elle conserve les rappels entre les scènes, du sel dans le NanoBrew aux ordres de Mère.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
