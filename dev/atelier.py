@@ -16,7 +16,7 @@ from speech import obj, read
 DEV = Path(__file__).resolve().parent
 ROOT = DEV.parent
 ZIP = ROOT / 'Neo-Junk-City-FR.zip'
-SHA = '78e0a0b22d13a0b90aa87667f36c2c35e54aa743fbc2b7c1454971a0edcafc9f'
+SHA = '54ca6c044e58ab75b9fc75f238adc3b597c0d7310e4a90f7c6dbaa2fa6a150e2'
 
 
 def check(ok, message):
@@ -73,7 +73,7 @@ def catalogue(data):
 
 
 def sources():
-    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 0.8.23 alpha')
+    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 0.9.0 alpha')
     with zipfile.ZipFile(ZIP) as z:
         entries = json.loads(z.read('Patch-FR/manifest.json'))
         for item in entries:
@@ -107,7 +107,7 @@ def prepare():
     lines = ['|'.join((x['key'], x['name'], x['description'].replace('\n', r'\n'))) for x in journal]
     files['mail/journal.fr'] = ('\n'.join(lines) + '\n').encode()
     base = expand((DEV / 'base.njc').read_bytes(), b.original('Managed/Assembly-CSharp.dll'))
-    check(b.digest(base) == '8f1796b65f31f4f00a971aa83666e6b3d2d67df60be2918f2c7f1b31472f2db7',
+    check(b.digest(base) == '0cdb38cf60325d5e92e67e07b3efd404b47b3b2fd8fba37bdebc1fa311aa7265',
           'Base du module incorrecte')
     files['credits/base.dll'] = base
     for name, data in files.items():

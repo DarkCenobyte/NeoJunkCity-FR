@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.23 alpha   /   Windows, édition Steam 1.b
+Patch 0.9.0 alpha   /   Windows, édition Steam 1.b
 
-Cette version corrige 71 textes, dont plusieurs dialogues de l’enquête de Marble Junction. Les trois modes de synchronisation verticale sont désormais traduits.
+Les nombres restent sur la même ligne que leur unité dans les dialogues, les menus et le journal de combat. Une réplique de C4rl a aussi été retouchée pour conserver son ton familier.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
