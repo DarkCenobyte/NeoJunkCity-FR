@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.21 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.22 alpha   /   Windows, édition Steam 1.b
 
-La typographie française a été revue dans les dialogues, le journal et l’objectif des dons. Les prix, les heures et les mesures restent lisibles en fin de ligne. Quelques répliques de Curtis et de Slash Mastah ont aussi été retouchées.
+Le terme « nanite » passe au masculin dans les dialogues, la narration et le journal de combat.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
