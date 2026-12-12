@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.19 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.20 alpha   /   Windows, édition Steam 1.b
 
-La relecture porte sur le registre de Buster, les dialogues du Kraken Coffee et les termes employés dans les quêtes. Les trois indications de surcadence en combat passent en français. Le lettrage de combat NeonRoad accueille la ligature de « CŒUR ».
+La relecture harmonise les dialogues, les noms de lieux et les objets de quête. Le clavier de profil rappelle comment saisir les lettres en majuscules.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux

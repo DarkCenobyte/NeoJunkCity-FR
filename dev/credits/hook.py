@@ -7,7 +7,7 @@ P=Path(__file__).resolve().parent
 sys.path.insert(0,str(P.parent/'runtime'))
 from compact import Image,rd,wr,pad,align,struct
 src=Image(P/'base.dll')
-assert hashlib.sha256(src.b).hexdigest()=='efbadb1ffe416211f1bb58a3aa3add030a83970eb4bc61e6573b9ca18db0167c'
+assert hashlib.sha256(src.b).hexdigest()=='2e053226785a373caa05dbf197af89be8ebb5f5b7e14a4e37bad0cb8b443d0b4'
 b,m,p=src.b.copy(),src.meta,src.p
 u=lambda x:struct.pack('<I',x)
 meta=bytearray(b[m:m+rd(b,src.cli+12)])
