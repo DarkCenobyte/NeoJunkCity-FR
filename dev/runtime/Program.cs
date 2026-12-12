@@ -92,6 +92,10 @@ foreach(var (type,name,index) in new[]{
     Head(m,I.Create(Ldarg,p),K(FR),I.Create(Bne_Un,m.Body.Instructions.First()),K(0),I.Create(Starg,p));
 }
 ReturnIfFrench(Method("ProfileNameLanguages","UsesCaseToggle"),Ldarg_0,K(1));
+// PopulateVSyncDropdown replaces the serialized options on enable and on
+// language changes. Only the captions depend on the language, not their indices.
+foreach(var (name,caption) in VideoOptions.Labels)
+    ReturnIfFrench(Method(VideoOptions.UI,name),Ldarg_1,S(caption));
 
 // The first-run keyboard is built outside AC's menu translation system.
 // ApplyLook also runs when the cached keyboard is reopened in another language.
@@ -268,4 +272,13 @@ foreach(var m in checkAsm.MainModule.GetTypes().SelectMany(t=>t.Methods).Where(m
     }
 }
 Console.WriteLine($"{changed.Count} methods, {row} table entries, {used.Count} message fragments, {controls.Count} control labels.");
+
+static class VideoOptions {
+    public const string UI="AC.Downloads.GraphicOptions.GraphicOptionsUI";
+    public static readonly (string Name,string Caption)[] Labels={
+        ("GetVSyncOption_DontSync","Désactivée"),
+        ("GetVSyncOption_EveryVBlank","À chaque cycle"),
+        ("GetVSyncOption_EverySecondV","Un cycle sur deux")
+    };
+}
 

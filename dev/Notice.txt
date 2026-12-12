@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.8.22 alpha   /   Windows, édition Steam 1.b
+Patch 0.8.23 alpha   /   Windows, édition Steam 1.b
 
-Le terme « nanite » passe au masculin dans les dialogues, la narration et le journal de combat.
+Cette version corrige 71 textes, dont plusieurs dialogues de l’enquête de Marble Junction. Les trois modes de synchronisation verticale sont désormais traduits.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux

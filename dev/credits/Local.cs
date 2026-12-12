@@ -47,7 +47,11 @@ namespace NJC {
   static void Translate(Graphic g) {
    if(!g || !g.gameObject.scene.IsValid() || !g.gameObject.scene.isLoaded)return;
    string s=Read(g),f;
-   if(String.IsNullOrEmpty(s) || !ui.TryGetValue(g.name+"|"+s.Replace("\r\n","\n").Trim(),out f) || s==f)return;
+   // The video menu's legacy Text is not bound to CustomUIText #4116 in 1.b.
+   // Change its source only in French. DigitalListMenuFx also copies it to the glow.
+   if(s=="APPLY" && g is Text && g.name=="txtApply" && g.transform.parent && g.transform.parent.name=="btnApply")
+    f="APPLIQUER";
+   else if(String.IsNullOrEmpty(s) || !ui.TryGetValue(g.name+"|"+s.Replace("\r\n","\n").Trim(),out f) || s==f)return;
    saved.Add(new Replacement {g=g,source=s,translated=f});
    Write(g,f);
   }

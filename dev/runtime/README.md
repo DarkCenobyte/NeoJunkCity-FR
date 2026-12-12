@@ -19,7 +19,7 @@ veux changer l’emplacement du bouton.
 ## Retoucher le module français
 
 La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
-de travail dans le module du patch 0.8.22 alpha. Le script lit les données
+de travail dans le module du patch 0.8.23 alpha. Le script lit les données
 de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
 
 * `dev/credits/scene.json` contient les textes propres à certaines scènes.
@@ -98,6 +98,20 @@ Si tu changes la DLL intermédiaire, `hook.py` doit être adapté avant
 de l’utiliser comme nouvelle base. Son contrôle d’empreinte protège
 des décalages de tables et d’instructions incompatibles. Examine les
 nouveaux décalages et les signatures avant de modifier cette vérification.
+
+## Réglages vidéo
+
+Le menu génère ses trois libellés de synchronisation verticale à chaque
+ouverture et à chaque changement de langue. La table `VideoOptions.Labels`
+de `Program.cs` conserve l’ordre du jeu (0, 1, 2). Seul l’indice de langue 9
+reçoit les valeurs françaises. La limite d’images par seconde et la cadence
+d’affichage restent gérées par le jeu. Le test `--verify` vérifie les trois
+valeurs dans les dix langues.
+
+Dans le menu vidéo de la version 1.b, le bouton d’application possède une
+traduction mais son composant de texte reste déconnecté. `Local.cs` affiche
+« APPLIQUER » sur ce seul bouton en français et rétablit le texte de départ
+lors du changement de langue.
 
 ## Messages de défaite
 

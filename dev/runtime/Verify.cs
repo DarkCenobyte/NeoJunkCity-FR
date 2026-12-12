@@ -131,6 +131,22 @@ static class Verify {
   object Invoke(string type,string name,object obj,params object[] p)=>T(type).GetMethods(Any).Single(x=>x.Name==name&&x.GetParameters().Length==p.Length).Invoke(obj,p);
   object Static(string type,string name,params object[] p)=>Invoke(type,name,null,p);
   void Put(string type,string name,object obj,object value)=>T(type).GetField(name,Any).SetValue(obj,value);
+  // Exercise the dropdown's actual index dispatcher. Read the official labels
+  // from the unmodified game's switch, including the English fallback at 8.
+  var graphics=Blank(VideoOptions.UI);
+  for(int option=0;option<VideoOptions.Labels.Length;option++){
+   var (name,caption)=VideoOptions.Labels[option];
+   var original=src.MainModule.GetType(VideoOptions.UI).Methods.Single(m=>m.Name==name);
+   var choices=(I[])original.Body.Instructions.Single(x=>x.OpCode==Switch).Operand;
+   var fallback=(string)original.Body.Instructions.Last(x=>x.OpCode==Ldstr).Operand;
+   Need(choices.Length==7 && choices.All(x=>x.OpCode==Ldstr),"VSync switch changed");
+   for(int i=0;i<=9;i++){
+    string expected=i==9?caption:i>=1 && i<=7?(string)choices[i-1].Operand:fallback;
+    Need((string)Invoke(VideoOptions.UI,"GetHardcodedVSyncOption",graphics,option,i)==expected,
+         $"VSync option {option} for language {i}");
+   }
+  }
+  Console.WriteLine("VSync dropdown checked for all three settings and all ten language indices.");
   var managerObj=Blank("AC.RuntimeLanguages");
   var dynamicFont=Blank("DynamicFontLanguage");
   var sizeGroup=Blank("LocalizedTextSizeGroup");
