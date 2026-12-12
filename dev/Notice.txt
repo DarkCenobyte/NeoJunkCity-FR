@@ -1,7 +1,7 @@
 NEO JUNK CITY   /   Traduction française non officielle de DarkCenobyte
-Patch 0.9.0 alpha   /   Windows, édition Steam 1.b
+Patch 0.9.1 alpha   /   Windows, édition Steam 1.b
 
-Les nombres restent sur la même ligne que leur unité dans les dialogues, les menus et le journal de combat. Une réplique de C4rl a aussi été retouchée pour conserver son ton familier.
+Cette version reformule la demande d’immunité de Lizard Brain lors de son interrogatoire au QG des Busters.
 
 Dans la narration jaune, le patch donne aux lettres accentuées la même
 hauteur que les autres capitales. L’interligne laisse de la place aux
