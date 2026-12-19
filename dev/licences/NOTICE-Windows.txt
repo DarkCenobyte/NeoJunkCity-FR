@@ -1,0 +1,13 @@
+﻿Le programme utilise une sélection de fichiers non modifiés du paquet
+officiel CPython 3.15.3 x64 de la Python Software Foundation, dont Tcl/Tk.
+La sélection omet notamment pip, les tests, les en-têtes et la documentation.
+Le fichier python315._pth ajouté limite les imports à ce dossier.
+
+Les termes de Python et ceux du code distribuable Microsoft intégré sont
+reproduits dans runtime/LICENSE.txt. L’utilisation et la redistribution des
+binaires Windows sont soumises à ces conditions, notamment à la section
+« Additional Conditions for this Windows binary build ». Ce code Microsoft
+est réservé aux systèmes Microsoft. Les autres notices figurent ci-joint.
+
+Portion utilisée par le patch sous licence MIT dans ../LICENSE.txt.
+Le jeu Neo Junk City et ses ressources restent la propriété de leurs auteurs.

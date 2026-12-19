@@ -1,0 +1,33 @@
+﻿NEO JUNK CITY   /   VF non officielle de DarkCenobyte
+Patch 1.0   /   Steam v1.C, build 27463712
+
+Cette traduction ajoute le français à l’écran titre et conserve l’anglais. Elle couvre les dialogues, l’interface et une partie des visuels.
+
+INSTALLATION
+Fermez Neo Junk City. Extrayez tout le ZIP dans le dossier de votre choix.
+Gardez ses fichiers ensemble et prévoyez 700 Mo libres sur le disque du jeu.
+
+• Windows 10 ou 11 x64 — Lancez Traduction-FR.cmd.
+• Linux x86-64 — Utilisez le même jeu Steam Windows via Proton.
+  Depuis le dossier décompressé, lancez « sh Traduction-FR.sh ».
+  L’interface utilise X11 ou XWayland. Évitez les volumes montés noexec.
+
+Vérifiez le dossier détecté. Au besoin, cliquez sur Parcourir et choisissez
+le dossier qui contient Neo Junk City.exe. Cliquez sur Installer, puis
+choisissez Français sur l’écran titre. Aucune connexion n’est nécessaire.
+
+Les ZIP Windows et Linux des Releases incluent un interpréteur Python privé
+et ses licences. Le ZIP léger du dépôt pour développeurs nécessite Python
+3.11 ou supérieur avec Tkinter. Lancez alors « python Traduction-FR.py ».
+
+DÉSINSTALLATION ET MISE À JOUR
+Conservez le dossier extrait et le dossier NJC-FR-originaux créé près du jeu.
+Relancez le même programme et cliquez sur Désinstaller pour retrouver le jeu
+d’origine. Le patch ne modifie pas les sauvegardes de partie.
+Les VF 0.10.1 à 0.11.0 du même build disposent du bouton Mettre à jour.
+
+Si possible, désinstallez la traduction avant une mise à jour Steam.
+Si les fichiers ont déjà changé, gardez les originaux et attendez un patch
+compatible. Ne recopiez pas les fichiers d’un ancien build dans le nouveau.
+
+https://github.com/DarkCenobyte/NeoJunkCity-FR/releases/tag/v1.0

@@ -1,0 +1,12 @@
+﻿Interpréteur CPython 3.13.18, distribution python-build-standalone du
+15 décembre 2026 pour Linux x86-64 glibc. Les fichiers retenus sont fournis
+sans modification. Les outils de développement, pip, les exemples et les
+modules inutilisés sont omis. Les termes amont ci-joints s’appliquent aux
+composants concernés. Les scripts de construction d’Astral sont disponibles
+sur https://github.com/astral-sh/python-build-standalone/tree/20261215
+
+Portions of this software are copyright © The FreeType Project
+(www.freetype.org). All rights reserved.
+
+Le patch lui-même est sous licence MIT dans ../LICENSE.txt.
+Le jeu Neo Junk City et ses ressources restent la propriété de leurs auteurs.
