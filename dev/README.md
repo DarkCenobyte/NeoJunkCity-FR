@@ -48,7 +48,7 @@ Exemple de correction à remplacer par votre texte
 python -X utf8 dev/atelier.py construire
 ```
 
-La commande vérifie que les langues officielles restent intactes. Elle crée un ZIP dans `Sorties`, sans modifier votre installation. Elle indique si les fichiers reconstruits sont identiques à ceux du ZIP publié. Les dates et la compression de l’archive peuvent varier. Si vous reconstruisez le même manifeste, le ZIP local correspondant est remplacé.
+La commande vérifie que les langues officielles restent intactes. Elle crée un ZIP dans `Sorties`, sans modifier votre installation. Elle indique si les fichiers reconstruits sont identiques à ceux du ZIP publié. Les dates des entrées correspondent à l’heure de création de chaque ZIP. Comparez les fichiers décompressés pour vérifier une reconstruction. Le SHA-256 du ZIP sert à vérifier précisément l’archive publiée.
 
 Le catalogue de consultation reste celui de la version publiée. Les corrections par numéro concernent les textes Adventure Creator. Certains textes propres aux scènes ont une copie distincte dans le module.
 
@@ -71,9 +71,15 @@ Pour la narration jaune, `narrator85.py` ajoute dans `resources.assets` 31 varia
 
 Gardez les extractions locales sur votre ordinateur. Le fichier `.gitignore` exclut notamment le catalogue, les DLL, les images extraites, les corrections personnelles et les archives de travail. Avant de proposer un changement, vérifiez les fichiers inclus dans votre commit.
 
+## Après une vérification Steam
+
+L’installeur vérifie les empreintes des fichiers présents et de chaque copie de secours. Dans une bibliothèque Steam, il lit aussi le build installé et le build cible dans `appmanifest_2378230.acf`. Un build différent ou une mise à jour annoncée vers une autre version bloque les opérations. Sur une copie isolée sans bibliothèque Steam, les contrôles d’empreintes restent obligatoires.
+
+Si les fichiers Steam sont intacts et que les ajouts de la VF subsistent, **Réinstaller** reconstruit uniquement ce qui manque. **Désinstaller** retire les ajouts reconnus et les copies de secours vérifiées, sans réécrire les originaux déjà en place. Chaque fichier du jeu encore patché exige sa copie d’origine pour toute opération. Conservez les copies en cas d’erreur.
+
 ## Porter la VF sur un autre build
 
-**Avant la mise à jour Steam**, gardez une copie privée du jeu de référence et du dépôt préparé. La v1.0 utilise le build Windows 27463712 (Steam 2378230). Les deltas ne permettent pas de reconstituer les ressources sans les fichiers de ce build. Pour conserver au moins le texte de travail, mettez de côté le catalogue local et les fichiers préparés du journal, des courriels et des scènes.
+**Avant la mise à jour Steam**, gardez une copie privée du jeu de référence et du dépôt préparé. La v1.1 utilise le build Windows 27463712 (Steam 2378230). Les deltas ne permettent pas de reconstituer les ressources sans les fichiers de ce build. Pour conserver au moins le texte de travail, mettez de côté le catalogue local et les fichiers préparés du journal, des courriels et des scènes.
 
 1. Depuis le dépôt préparé, comparez le catalogue avec une installation propre du nouveau build. La commande lit les originaux, sans modifier le jeu.
 
@@ -96,9 +102,9 @@ Gardez les extractions locales sur votre ordinateur. Le fichier `.gitignore` exc
 La branche `master` conserve un seul [ZIP de référence](../Neo-Junk-City-FR.zip). Pour chaque version, mettez à jour les versions du script et de `distribution.py`, la notice, le build et les liens publics. Remplacez le ZIP de référence par celui généré et reportez son SHA-256 dans `atelier.py`. Contrôlez le contenu exact de Git avant envoi. Les extractions, les comparatifs, les fichiers de jeu et les dossiers de test restent privés.
 
 ```powershell
-python -X utf8 dev/publier.py v1.0
+python -X utf8 dev/publier.py v1.1
 ```
 
-Adaptez le numéro à la version à préparer. Cette commande locale vérifie les sources du ZIP, télécharge et vérifie par SHA-256 les archives [CPython Windows](https://www.python.org/ftp/python/3.15.3/) et [Astral Linux](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215), puis assemble les deux distributions avec les notices. Le test ouvre l’interface du système hôte et vérifie un cycle sur des données synthétiques. Sous Linux, il faut `xvfb-run`. Pour changer d’interpréteur, revoyez les fichiers retenus, les dépendances, les empreintes et les licences dans `portable.py` et `licences/`.
+Adaptez le numéro à la version à préparer. Cette commande locale vérifie les sources du ZIP, télécharge et vérifie par SHA-256 les archives [CPython Windows](https://www.python.org/ftp/python/3.15.3/) et [Astral Linux](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215), puis assemble les deux distributions avec les notices. Le test ouvre l’interface du système hôte et simule aussi une restauration Steam complète ou partielle, des fichiers inconnus et un changement de build. Sous Linux, il faut `xvfb-run`. Pour changer d’interpréteur, revoyez les fichiers retenus, les dépendances, les empreintes et les licences dans `portable.py` et `licences/`.
 
-Le push d’un tag léger comme `v1.0` déclenche le workflow GitHub Actions. Il reproduit les contrôles sous Linux, charge les deux ZIP dans un brouillon, confirme leurs empreintes, publie la version stable et revérifie les téléchargements publics. Le lancement manuel du workflow effectue une vérification sans publication.
+Le push d’un tag léger comme `v1.1` déclenche le workflow GitHub Actions. Il reproduit les contrôles sous Linux, charge les deux ZIP dans un brouillon, confirme leurs empreintes, publie la version stable et revérifie les téléchargements publics. Le lancement manuel du workflow effectue une vérification sans publication.

@@ -1,4 +1,4 @@
-# Menu et module Unity
+﻿# Menu et module Unity
 
 Ces outils avancés ciblent le jeu Windows Steam 1.C. Ils travaillent dans
 le dépôt, placé à côté de `Neo Junk City.exe`. Les fichiers du jeu servent
@@ -19,7 +19,7 @@ veux changer l’emplacement du bouton.
 ## Retoucher le module français
 
 La préparation utilise `dev/credits/extract.py` pour retrouver deux fichiers
-de travail dans le module du patch 1.0. Le script lit les données
+de travail dans le module de la v1.0, inchangé dans la v1.1. Le script lit les données
 de la DLL sans l’exécuter et conserve les fichiers locaux déjà modifiés.
 
 * `dev/credits/scene.json` contient les textes propres à certaines scènes.

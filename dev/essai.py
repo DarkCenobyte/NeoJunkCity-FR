@@ -16,19 +16,23 @@ def smoke():
     target='Windows' if sys.platform=='win32' else 'Linux'
     path=OUTPUT/filename(target)
     with tempfile.TemporaryDirectory() as work:
-        root=Path(work)/'Jeu de test'
+        steam=Path(work)/'steamapps'
+        root=steam/'common'/'Jeu de test'
         data=root/'Neo Junk City_Data'
         data.mkdir(parents=True)
         (root/'Neo Junk City.exe').touch()
+        acf=steam/'appmanifest_2378230.acf'
+        def build(number='27463712',target=None):
+            acf.write_text(f'"appid" "2378230"\n"buildid" "{number}"\n"TargetBuildID" "{target or number}"\n',
+                           encoding='ascii')
+        build()
         with zipfile.ZipFile(path) as archive:
             archive.extractall(root)
         pkg=root/'Patch-FR'
         if target=='Linux':
             command=['sh',str(pkg/'Traduction-FR.sh')]
-            subprocess.run(['xvfb-run','-a',*command,'--test-interface'],check=True,timeout=45)
         else:
             command=[str(pkg/'runtime/python.exe'),'-I','-S','-B',str(pkg/'Traduction-FR.py')]
-            subprocess.run([*command,'--test-interface'],check=True,timeout=45)
         manifest=pkg/'patch/manifest.json'
         entries=json.loads(manifest.read_bytes())
         for i,e in enumerate(entries):
@@ -46,16 +50,101 @@ def smoke():
             e['size']=len(original+suffix)
             (pkg/'patch'/e['delta']).write_bytes(gzip.compress(recipe))
         manifest.write_text(json.dumps(entries),encoding='ascii')
-        for action in ('installer','verifier','desinstaller'):
-            subprocess.run([*command,'--'+action,str(root)],check=True,timeout=45)
+        backup=root/'NJC-FR-originaux'
+
+        def expect(condition, message):
+            if not condition:
+                raise ValueError(message)
+
+        def buttons(state,remove=True):
+            gui=(['xvfb-run','-a'] if target=='Linux' else [])+command
+            result=subprocess.run([*gui,'--test-interface'],check=True,stdout=subprocess.PIPE,timeout=45)
+            expected='state='+state+' add=normal remove='+('normal' if remove else 'disabled')
+            expect(expected.encode() in result.stdout,repr(result.stdout))
+
+        def run(action,refuse=False):
+            result=subprocess.run([*command,'--'+action,str(root)],capture_output=True,timeout=45)
+            expect(result.returncode==int(refuse),action+' '+repr(result.stdout+result.stderr))
+
+        def original():
             for e in entries:
                 p=data/e['path']
                 observed=hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
-                if observed!=e['before' if action=='desinstaller' else 'after']:
-                    raise ValueError(e['path'])
-        if (root/'NJC-FR-originaux').exists():
-            raise ValueError('Restes de la sauvegarde temporaire')
-        print('OK',target,'interface, détection, installation, vérification, désinstallation.')
+                expect(observed==e['before'],e['path'])
+            expect(not backup.exists(),'Restes de la sauvegarde temporaire')
+
+        def patched():
+            for e in entries:
+                p=data/e['path']
+                expect(hashlib.sha256(p.read_bytes()).hexdigest()==e['after'],e['path'])
+                if e['before']:
+                    expect(hashlib.sha256((backup/p.name).read_bytes()).hexdigest()==e['before'],p.name)
+
+        def restore(count):
+            for e in entries[:count]:
+                p=data/e['path']
+                p.write_bytes((backup/p.name).read_bytes())
+
+        def block_both():
+            def snapshot():
+                return {p.relative_to(root):(p.read_bytes(),p.stat().st_mtime_ns)
+                        for base in (data,backup) for p in base.rglob('*') if p.is_file()}
+            before=snapshot()
+            for verb in ('installer','desinstaller'):
+                run(verb,True)
+                expect(snapshot()==before,'Modification malgré le refus de '+verb)
+
+        original()
+        buttons('original',False)
+        run('installer')
+        patched()
+        run('verifier')
+        restore(5)
+        buttons('residual')
+        # Un nouveau build, une mise à jour en cours ou un fichier inconnu
+        # doivent bloquer les deux sens, même avec des sauvegardes valides.
+        build('99999999')
+        block_both()
+        build(target='99999999')
+        block_both()
+        build()
+        for f in (data/entries[0]['path'],data/entries[-1]['path'],backup/'level0'):
+            previous=f.read_bytes()
+            f.write_bytes(previous+b'?')
+            block_both()
+            f.write_bytes(previous)
+        stamps=[(data/e['path']).stat().st_mtime_ns for e in entries[:5]]
+        run('desinstaller')
+        original()
+        expect(stamps==[(data/e['path']).stat().st_mtime_ns for e in entries[:5]],'Originaux réécrits')
+        run('installer')
+        restore(5)
+        run('installer')
+        patched()
+        restore(2)
+        (data/entries[-1]['path']).unlink()
+        buttons('partial')
+        run('installer')
+        patched()
+        # Aucune restauration sans original certifié.
+        missing=backup/'level0'
+        payload=missing.read_bytes()
+        missing.unlink()
+        block_both()
+        missing.write_bytes(payload)
+        restore(5)
+        for f in backup.iterdir():
+            f.unlink()
+        backup.rmdir()
+        run('installer')
+        patched()
+        restore(5)
+        for f in backup.iterdir():
+            f.unlink()
+        backup.rmdir()
+        run('desinstaller')
+        original()
+        print('OK',target,'interface, réparation Steam, désinstallation, refus des autres builds.')
 
 
 if __name__=='__main__':

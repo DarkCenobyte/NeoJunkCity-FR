@@ -41,6 +41,7 @@ def artifacts(tag):
     check(base=={PREFIX+k:v for k,v in program().items()} |
           {PREFIX+'patch/'+k:v for k,v in deltas.items()},'Sources différentes du ZIP de référence')
     readme=(ROOT/'README.md').read_text('utf8')
+    started=int(time.time())
     build()
     results={}
     for system in SOURCES:
@@ -50,7 +51,12 @@ def artifacts(tag):
         blob=(OUTPUT/name).read_bytes()
         with zipfile.ZipFile(io.BytesIO(blob)) as archive:
             check(not archive.testzip() and all(archive.read(k)==v for k,v in base.items()),'ZIP invalide')
-            for n in archive.namelist():
+            finished=int(time.time())
+            for info in archive.infolist():
+                n=info.filename
+                check(info.extra[:5]==b'UT\x05\x00\x01' and
+                      started <= int.from_bytes(info.extra[5:9],'little') <= finished,
+                      'Heure de création incorrecte pour '+n)
                 check(n.startswith(PREFIX) and '..' not in n and '\\' not in n,'Chemin incorrect')
             check(PREFIX+'licences/LICENSE.tk.txt' in archive.namelist(),'Licence manquante')
             check(PREFIX+'Traduction-FR.'+('cmd' if system=='Windows' else 'sh') in archive.namelist(),'Lanceur absent')
@@ -89,7 +95,12 @@ def publish(token,tag,files):
     title='Neo Junk City FR '+tag
     links=' · '.join(f'**[{system} x64]({url})**' for system,url,_,_ in files.values())
     sums='\n'.join(f'{digest}  {name}' for name,(_,_,_,digest) in files.items())
-    body=(f'Traduction française non officielle pour **Steam v1.C · build 27463712**.\n\n{links}\n\n'
+    news=('**Installation après une vérification Steam**\n\n'
+          'Si Steam a restauré le jeu, choisissez **Réinstaller** ou **Réparer**. '
+          '**Désinstaller** retire les fichiers de la VF reconnus et préserve les originaux déjà restaurés. '
+          'Les ZIP portent désormais leur date de création. La traduction est identique à la v1.0.\n\n'
+          if tag=='v1.1' else '')
+    body=(f'Traduction française non officielle pour **Steam v1.C · build 27463712**.\n\n{links}\n\n{news}'
           'Extrayez le ZIP correspondant à votre système, puis lancez `Traduction-FR.cmd` sous Windows '
           'ou `sh Traduction-FR.sh` sous Linux avec Proton. Python et ses licences sont inclus. '
           'Le même programme installe et désinstalle le patch. Choisissez **Français** sur l’écran titre.\n\n'

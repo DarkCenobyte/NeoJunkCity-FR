@@ -17,7 +17,7 @@ from speech import obj, read
 DEV = Path(__file__).resolve().parent
 ROOT = DEV.parent
 ZIP = ROOT / 'Neo-Junk-City-FR.zip'
-SHA = 'b3b0c06067e1f651e465bd9941edc2e320cdcba06ca4de2b6f42b7b1caceb789'
+SHA = 'e2c5083b619eef4d26a7e02317009957c4926918e4dab66cb9df13a9b404a87e'
 
 
 def check(ok, message):
@@ -74,7 +74,7 @@ def catalogue(data):
 
 
 def sources():
-    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 1.0')
+    check(b.digest(ZIP.read_bytes()) == SHA, 'ZIP de référence différent de la version 1.1')
     files = distribution.extract(ZIP.read_bytes())
     entries = json.loads(files['manifest.json'])
     for item in entries:
@@ -157,8 +157,10 @@ def build():
         check(distribution.extract(package) == files, 'Archive non conforme')
         archive.write_bytes(package)
         key = b.digest(package)[:12]
-        if key == SHA[:12] and b.digest(package) == SHA:
-            print("ZIP identique octet pour octet.")
+        with zipfile.ZipFile(ZIP) as reference, zipfile.ZipFile(archive) as rebuilt:
+            if reference.namelist()==rebuilt.namelist() and all(
+                    reference.read(k)==rebuilt.read(k) for k in reference.namelist()):
+                print("Contenu du ZIP identique, indépendamment de la date de création.")
         output = dest / ('Neo-Junk-City-FR-local-' + key + '.zip')
         os.replace(archive, output)
         print(output)
