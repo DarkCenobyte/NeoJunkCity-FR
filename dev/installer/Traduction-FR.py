@@ -11,11 +11,10 @@ import shutil
 import struct
 import subprocess
 import sys
-import tempfile
 import threading
 
 HERE = Path(__file__).resolve().parent
-VERSION = '1.1'
+VERSION = '1.1.1'
 BUILD_ID = '27463712'
 BUILD = 'v1.C · '+BUILD_ID
 GAME = 'Neo Junk City'
@@ -138,6 +137,92 @@ def checked(p, expected):
     require(p.is_file() and digest(p)==expected, 'Fichier absent ou différent du fichier attendu.\n'+str(p))
 
 
+class ElevationRequired(PermissionError):
+    """Refus d’écriture ciblé. Aucun redémarrage pour une lecture ou un fichier occupé."""
+
+
+class ElevationCancelled(Exception):
+    pass
+
+
+def game_write(operation, *args, **kwargs):
+    # Ne couvre que la création du verrou, des dossiers et les renommages du jeu.
+    try:
+        return operation(*args, **kwargs)
+    except PermissionError as error:
+        # L’ouverture du verrou passe par le CRT et peut ne fournir que errno.
+        code = getattr(error, 'winerror', None)
+        if not WINDOWS or (code!=5 and not (code is None and error.errno==13)):
+            raise
+        raise ElevationRequired('Windows refuse l’écriture dans le dossier du jeu.') from error
+
+
+def is_admin():
+    import ctypes as c
+    shell=c.WinDLL('shell32.dll',winmode=0x800)
+    return bool(shell.IsUserAnAdmin())
+
+
+def elevate(action, root):
+    """L’UAC ne concerne que l’opération demandée. L’interface reste sans élévation."""
+    import ctypes as c
+    from ctypes import wintypes as w
+    require(WINDOWS and action in ('installer','desinstaller'), 'Action non autorisée.')
+
+    class ExecuteInfo(c.Structure):
+        _fields_=[
+            ('cbSize',w.DWORD),('fMask',w.DWORD),('hwnd',w.HWND),
+            ('lpVerb',w.LPCWSTR),('lpFile',w.LPCWSTR),('lpParameters',w.LPCWSTR),
+            ('lpDirectory',w.LPCWSTR),('nShow',c.c_int),('hInstApp',w.HINSTANCE),
+            ('lpIDList',c.c_void_p),('lpClass',w.LPCWSTR),('hkeyClass',w.HKEY),
+            ('dwHotKey',w.DWORD),('hIcon',w.HANDLE),('hProcess',w.HANDLE)]
+
+    def api(dll, name, result, *args):
+        fun=getattr(dll,name)
+        fun.argtypes=args
+        fun.restype=result
+        return fun
+
+    shell=c.WinDLL('shell32.dll',use_last_error=True,winmode=0x800)
+    kernel=c.WinDLL('kernel32.dll',use_last_error=True,winmode=0x800)
+    ole=c.WinDLL('ole32.dll',use_last_error=True,winmode=0x800)
+    start=api(shell,'ShellExecuteExW',w.BOOL,c.POINTER(ExecuteInfo))
+    wait=api(kernel,'WaitForSingleObject',w.DWORD,w.HANDLE,w.DWORD)
+    result=api(kernel,'GetExitCodeProcess',w.BOOL,w.HANDLE,c.POINTER(w.DWORD))
+    close=api(kernel,'CloseHandle',w.BOOL,w.HANDLE)
+    init=api(ole,'CoInitializeEx',c.c_long,c.c_void_p,w.DWORD)
+    done=api(ole,'CoUninitialize',None)
+    exe=Path(sys.executable).resolve(strict=True)
+    params=['-I','-S','-B',str(Path(__file__).resolve(strict=True)),
+            '--elevated','--'+action,str(Path(root).resolve(strict=True))]
+    info=ExecuteInfo()
+    info.cbSize=c.sizeof(info)
+    info.fMask=0x40 | 0x100 | 0x400  # NOCLOSEPROCESS, NOASYNC, FLAG_NO_UI
+    info.lpVerb='runas'
+    info.lpFile=str(exe)
+    info.lpDirectory=str(exe.parent)
+    info.lpParameters=subprocess.list2cmdline(params)
+    info.nShow=0
+    hr=init(None,0x2 | 0x4)  # APARTMENTTHREADED | DISABLE_OLE1DDE
+    require(hr>=0,'Impossible de préparer la demande Windows.')
+    try:
+        if not start(c.byref(info)):
+            error=c.get_last_error()
+            if error==1223:
+                raise ElevationCancelled('Autorisation annulée. Aucune modification appliquée.')
+            raise c.WinError(error)
+        require(info.hProcess,'Windows n’a pas confirmé le lancement du patch.')
+        try:
+            code=w.DWORD()
+            if wait(info.hProcess,0xffffffff)!=0 or not result(info.hProcess,c.byref(code)):
+                raise c.WinError(c.get_last_error())
+            require(code.value==0,'L’opération administrateur a échoué. Vérifiez le dossier et ses permissions.')
+        finally:
+            close(info.hProcess)
+    finally:
+        done()
+
+
 class Patch:
     def __init__(self, root, progress=lambda *_:None, package=HERE/'patch'):
         self.root = Path(root).resolve(strict=True)
@@ -218,33 +303,63 @@ class Patch:
             return 'saved' if self.saved else 'original'
         return 'partial'
 
-    def run(self, action):
+    def run(self, action, *, worker=False):
         require(action in ('installer','desinstaller','verifier'), 'Action inconnue.')
         self.check_build()
+        if action=='verifier':
+            return self.describe(self.state())
         closed()
-        lock = self.root/'NJC-FR.verrou'
         try:
-            guard = lock.open('x')
+            return self.change(action)
+        except ElevationRequired:
+            # La transaction éventuelle est déjà annulée et le verrou libéré.
+            if worker or not WINDOWS or is_admin():
+                raise
+            # Même si le verrou est inaccessible, ne jamais demander l’UAC pour
+            # une version inconnue, un dossier incorrect ou une action inutile.
+            state=self.state()
+            if self.finished(action,state):
+                return self.describe(state)
+            closed()
+            self.progress(30,'Autorisation Windows nécessaire pour écrire dans ce dossier…')
+            elevate(action,self.root)
+            require(self.finished(action,self.state()),'Vérification après autorisation impossible.')
+            return self.success(action)
+
+    @staticmethod
+    def describe(state):
+        return {
+            'original':'Jeu d’origine compatible.',
+            'saved':'Jeu d’origine compatible. Copies de secours présentes.',
+            'residual':'Jeu restauré. Des fichiers de la VF subsistent.',
+            'partial':'Installation partielle de la VF. Réparation possible.'
+        }.get(state,'VF '+state+' vérifiée.')
+
+    @staticmethod
+    def finished(action,state):
+        return state==(VERSION if action=='installer' else 'original')
+
+    @staticmethod
+    def success(action):
+        if action=='desinstaller':
+            return 'Désinstallation terminée. Les fichiers d’origine ont été vérifiés.'
+        return 'VF installée et vérifiée. Sélectionnez Français sur l’écran titre.'
+
+    def change(self, action):
+        lock = self.root/'NJC-FR.verrou'
+        plain(lock)
+        if lock.exists():
+            raise OSError("Un autre exemplaire du patch est en cours d’utilisation ou a été interrompu.")
+        try:
+            guard = game_write(lock.open,'x')
         except FileExistsError:
             raise OSError("Un autre exemplaire du patch est en cours d’utilisation ou a été interrompu.")
         try:
             state = self.state()
-            if action=='verifier':
-                return {
-                    'original':'Jeu d’origine compatible.',
-                    'saved':'Jeu d’origine compatible. Copies de secours présentes.',
-                    'residual':'Jeu restauré. Des fichiers de la VF subsistent.',
-                    'partial':'Installation partielle de la VF. Réparation possible.'
-                }.get(state,'VF '+state+' vérifiée.')
-            install = action=='installer'
-            if install and state==VERSION:
-                return 'La VF est déjà installée et vérifiée.'
-            if not install and state=='original':
-                return 'Le jeu utilise déjà ses fichiers d’origine.'
-            self.apply(install)
-            if not install:
-                return 'Désinstallation terminée. Les fichiers d’origine ont été vérifiés.'
-            return 'VF installée et vérifiée. Sélectionnez Français sur l’écran titre.'
+            if self.finished(action,state):
+                return self.describe(state)
+            self.apply(action=='installer')
+            return self.success(action)
         finally:
             guard.close()
             lock.unlink()
@@ -254,7 +369,10 @@ class Patch:
         if install:
             require(shutil.disk_usage(self.root).free>=sum(e['size'] for e in work)+16*1024**2,
                     'Espace libre insuffisant. Prévoyez 700 Mo.')
-        stage = Path(tempfile.mkdtemp(prefix='NJC-FR-temp-',dir=self.root))
+        stage = self.root/('NJC-FR-temp-'+os.urandom(12).hex())
+        # Les fichiers déplacés conservent leurs ACL sur NTFS. Hériter des droits du jeu
+        # permet au joueur de les lire même si un autre compte autorise l’opération.
+        game_write(stage.mkdir,mode=0o777 if WINDOWS else 0o700)
         rollback = []
         retain = created = False
 
@@ -262,10 +380,26 @@ class Patch:
             plain(src)
             plain(dst)
             require(not dst.exists(),'Fichier déjà présent.\n'+str(dst))
-            src.rename(dst)
+            if WINDOWS and getattr(src.stat(),'st_file_attributes',0) & 1:
+                raise PermissionError('Fichier en lecture seule : '+str(src))
+            game_write(src.rename,dst)
             rollback.append((dst,src))
 
         try:
+            if install and not self.saved:
+                game_write(self.backup.mkdir)
+                created = True
+            if WINDOWS and hasattr(os,'O_TEMPORARY'):
+                # Une ACL peut différer dans Managed ou StreamingAssets. Avant
+                # tout déplacement, vérifier qu’un retour arrière y serait possible.
+                dirs={e['live'].parent for e in work if install or e['current']!=e['before']}
+                if any(e['before'] and install!=e['backed'] for e in work):
+                    dirs.add(self.backup)
+                for folder in sorted(dirs):
+                    plain(folder)
+                    flags=os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_TEMPORARY
+                    fd=game_write(os.open,folder/(stage.name+'.probe'),flags,0o600)
+                    os.close(fd)  # Suppression automatique de la sonde, même en cas d’arrêt brutal.
             if install:
                 for i,e in enumerate(work):
                     self.progress(32+40*i//len(work),'Préparation de '+e['name'])
@@ -280,9 +414,6 @@ class Patch:
                     checked(pending,e['after'])
             closed()
             self.check_build()
-            if install and not self.saved:
-                self.backup.mkdir()
-                created = True
             for i,e in enumerate(work):
                 self.progress(74+20*i//len(work),('Installation de ' if install else 'Restauration de ')+e['name'])
                 if not install and e['current']==e['before']:
@@ -423,7 +554,10 @@ def gui(smoke=False):
                 bar['value']=kind
                 continue
             busy=False
-            if kind=='error':
+            if kind=='cancel':
+                display(current)
+                status.configure(text=text)
+            elif kind=='error':
                 display(None)
                 status.configure(text='Opération interrompue. Vérifiez le dossier.')
                 if not smoke:
@@ -458,6 +592,8 @@ def gui(smoke=False):
                     message=patch.run(action)
                     state='original' if action=='desinstaller' else VERSION if action=='installer' else patch.state()
                     events.put(('ok',(state,message)))
+            except ElevationCancelled as err:
+                events.put(('cancel',str(err)))
             except Exception as err:
                 events.put(('error',str(err) or 'Vérifiez les fichiers de l’archive.'))
         threading.Thread(target=task).start()
@@ -493,11 +629,17 @@ def main():
     for key in ('installer','desinstaller','verifier'):
         group.add_argument('--'+key,type=Path,metavar='DOSSIER')
     group.add_argument('--test-interface',action='store_true',help=argparse.SUPPRESS)
+    parser.add_argument('--elevated',action='store_true',help=argparse.SUPPRESS)
     options=parser.parse_args()
+    if options.elevated:
+        require(WINDOWS and (options.installer or options.desinstaller) and is_admin(),
+                'Les droits administrateur requis n’ont pas été accordés.')
     for key in ('installer','desinstaller','verifier'):
         path=getattr(options,key)
         if path is not None:
-            print(Patch(path).run(key))
+            message=Patch(path).run(key, worker=options.elevated)
+            if sys.stdout is not None:
+                print(message)
             return
     gui(options.test_interface)
 
@@ -506,7 +648,14 @@ if __name__=='__main__':
     try:
         main()
     except Exception as exc:
-        if len(sys.argv)==1:
+        if '--elevated' in sys.argv and WINDOWS:
+            try:
+                import ctypes
+                ctypes.WinDLL('user32.dll',winmode=0x800).MessageBoxW(
+                    None,str(exc) or 'Échec de l’opération.', 'Neo Junk City FR',0x10)
+            except Exception:
+                pass
+        elif len(sys.argv)==1:
             try:
                 from tkinter import messagebox
                 messagebox.showerror('Neo Junk City FR',str(exc))

@@ -79,6 +79,8 @@ def windows(blob):
         for name in archive.namelist():
             if (name in {'python.exe','pythonw.exe','python315.dll','python3.dll','vcruntime140.dll',
                          'vcruntime140_1.dll','LICENSE.txt','DLLs/_tkinter.pyd','DLLs/tcl90.dll',
+                         'DLLs/_ctypes.pyd','DLLs/libffi-8.dll','Lib/ctypes/__init__.py',
+                         'Lib/ctypes/_layout.py','Lib/ctypes/_endian.py','Lib/ctypes/wintypes.py',
                          'DLLs/tcl9tk90.dll','DLLs/zlib1.dll','DLLs/libtommath.dll','DLLs/select.pyd',
                          'DLLs/_queue.pyd','DLLs/unicodedata.pyd','DLLs/_bz2.pyd','DLLs/_lzma.pyd'}
                     or (name.startswith('Lib/') and keep_std(name[4:]))):

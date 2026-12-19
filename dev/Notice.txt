@@ -1,5 +1,5 @@
 ﻿NEO JUNK CITY   /   VF non officielle de DarkCenobyte
-Patch 1.1   /   Steam v1.C, build 27463712
+Patch 1.1.1   /   Steam v1.C, build 27463712
 
 Cette traduction ajoute le français à l’écran titre et conserve l’anglais. Elle couvre les dialogues, l’interface et une partie des visuels.
 
@@ -25,7 +25,11 @@ Conservez le dossier extrait et le dossier NJC-FR-originaux créé près du jeu.
 Relancez le même programme et cliquez sur Désinstaller pour retrouver le jeu
 d’origine. Le patch ne modifie pas les sauvegardes de partie.
 Les VF 0.10.1 à 0.11.0 du même build disposent du bouton Mettre à jour.
-La VF 1.0 complète est déjà à jour. La 1.1 corrige le programme d’installation.
+Les VF 1.0 et 1.1 complètes sont déjà à jour.
+Sous Windows, lancez le programme normalement. Si le dossier du jeu refuse
+l’écriture, Windows peut demander votre autorisation pour cette opération.
+Le programme indiqué par Windows est Python. Si vous refusez, vous pouvez
+revenir à la fenêtre du patch. La vérification ne demande pas ces droits.
 
 Après une vérification des fichiers par Steam, le programme reconnaît les
 restes de la traduction. Choisissez Réinstaller ou Réparer pour retrouver
@@ -36,4 +40,4 @@ Si possible, désinstallez la traduction avant une mise à jour Steam.
 Si les fichiers ont déjà changé, gardez les originaux et attendez un patch
 compatible. Ne recopiez pas les fichiers d’un ancien build dans le nouveau.
 
-https://github.com/DarkCenobyte/NeoJunkCity-FR/releases/tag/v1.1
+https://github.com/DarkCenobyte/NeoJunkCity-FR/releases/tag/v1.1.1

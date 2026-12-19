@@ -6,7 +6,7 @@ from pathlib import Path
 import zipfile
 
 DEV = Path(__file__).resolve().parent
-VERSION = '1.1'
+VERSION = '1.1.1'
 PREFIX = 'Patch-FR/'
 
 

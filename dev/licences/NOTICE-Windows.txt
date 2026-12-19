@@ -1,5 +1,5 @@
 ﻿Le programme utilise une sélection de fichiers non modifiés du paquet
-officiel CPython 3.15.3 x64 de la Python Software Foundation, dont Tcl/Tk.
+officiel CPython 3.15.3 x64 de la Python Software Foundation, dont Tcl/Tk et libffi.
 La sélection omet notamment pip, les tests, les en-têtes et la documentation.
 Le fichier python315._pth ajouté limite les imports à ce dossier.
 

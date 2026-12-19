@@ -71,6 +71,12 @@ Pour la narration jaune, `narrator85.py` ajoute dans `resources.assets` 31 varia
 
 Gardez les extractions locales sur votre ordinateur. Le fichier `.gitignore` exclut notamment le catalogue, les DLL, les images extraites, les corrections personnelles et les archives de travail. Avant de proposer un changement, vérifiez les fichiers inclus dans votre commit.
 
+## Droits sous Windows
+
+La détection et la vérification lisent les fichiers sans créer de verrou. Une installation ou désinstallation commence avec les droits du compte courant. En cas de refus d’écriture, le lanceur vérifie à nouveau le jeu et peut demander l’autorisation UAC via [ShellExecuteExW](https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw) et le verbe [runas](https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew). Il transmet uniquement l’action et le chemin du jeu à une instance ponctuelle du même script. Cette instance reprend les contrôles du build et des empreintes. L’interface principale conserve ses droits et vérifie le résultat après la fermeture du processus. Un refus de l’utilisateur annule la demande.
+
+Utilisez un dossier de confiance pour extraire l’archive. Vérifiez le SHA-256 du ZIP fourni avec la release. N’élevez jamais une copie dont les fichiers ont été modifiés par un tiers.
+
 ## Après une vérification Steam
 
 L’installeur vérifie les empreintes des fichiers présents et de chaque copie de secours. Dans une bibliothèque Steam, il lit aussi le build installé et le build cible dans `appmanifest_2378230.acf`. Un build différent ou une mise à jour annoncée vers une autre version bloque les opérations. Sur une copie isolée sans bibliothèque Steam, les contrôles d’empreintes restent obligatoires.
@@ -79,7 +85,7 @@ Si les fichiers Steam sont intacts et que les ajouts de la VF subsistent, **Réi
 
 ## Porter la VF sur un autre build
 
-**Avant la mise à jour Steam**, gardez une copie privée du jeu de référence et du dépôt préparé. La v1.1 utilise le build Windows 27463712 (Steam 2378230). Les deltas ne permettent pas de reconstituer les ressources sans les fichiers de ce build. Pour conserver au moins le texte de travail, mettez de côté le catalogue local et les fichiers préparés du journal, des courriels et des scènes.
+**Avant la mise à jour Steam**, gardez une copie privée du jeu de référence et du dépôt préparé. La v1.1.1 utilise le build Windows 27463712 (Steam 2378230). Les deltas ne permettent pas de reconstituer les ressources sans les fichiers de ce build. Pour conserver au moins le texte de travail, mettez de côté le catalogue local et les fichiers préparés du journal, des courriels et des scènes.
 
 1. Depuis le dépôt préparé, comparez le catalogue avec une installation propre du nouveau build. La commande lit les originaux, sans modifier le jeu.
 
@@ -102,9 +108,9 @@ Si les fichiers Steam sont intacts et que les ajouts de la VF subsistent, **Réi
 La branche `master` conserve un seul [ZIP de référence](../Neo-Junk-City-FR.zip). Pour chaque version, mettez à jour les versions du script et de `distribution.py`, la notice, le build et les liens publics. Remplacez le ZIP de référence par celui généré et reportez son SHA-256 dans `atelier.py`. Contrôlez le contenu exact de Git avant envoi. Les extractions, les comparatifs, les fichiers de jeu et les dossiers de test restent privés.
 
 ```powershell
-python -X utf8 dev/publier.py v1.1
+python -X utf8 dev/publier.py v1.1.1
 ```
 
 Adaptez le numéro à la version à préparer. Cette commande locale vérifie les sources du ZIP, télécharge et vérifie par SHA-256 les archives [CPython Windows](https://www.python.org/ftp/python/3.15.3/) et [Astral Linux](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215), puis assemble les deux distributions avec les notices. Le test ouvre l’interface du système hôte et simule aussi une restauration Steam complète ou partielle, des fichiers inconnus et un changement de build. Sous Linux, il faut `xvfb-run`. Pour changer d’interpréteur, revoyez les fichiers retenus, les dépendances, les empreintes et les licences dans `portable.py` et `licences/`.
 
-Le push d’un tag léger comme `v1.1` déclenche le workflow GitHub Actions. Il reproduit les contrôles sous Linux, charge les deux ZIP dans un brouillon, confirme leurs empreintes, publie la version stable et revérifie les téléchargements publics. Le lancement manuel du workflow effectue une vérification sans publication.
+Le push d’un tag léger comme `v1.1.1` déclenche le workflow GitHub Actions. Il reproduit les contrôles sous Linux, charge les deux ZIP dans un brouillon, confirme leurs empreintes, publie la version stable et revérifie les téléchargements publics. Le lancement manuel du workflow effectue une vérification sans publication.

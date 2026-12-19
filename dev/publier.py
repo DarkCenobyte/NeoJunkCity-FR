@@ -100,6 +100,11 @@ def publish(token,tag,files):
           '**Désinstaller** retire les fichiers de la VF reconnus et préserve les originaux déjà restaurés. '
           'Les ZIP portent désormais leur date de création. La traduction est identique à la v1.0.\n\n'
           if tag=='v1.1' else '')
+    if tag=='v1.1.1':
+        news=('**Droits Windows dans les dossiers protégés**\n\n'
+              'Lancez le programme normalement. Si Windows refuse l’écriture, le lanceur peut demander '
+              'l’autorisation pour cette opération via Python. La détection et la vérification restent en lecture seule. '
+              'Les correctifs Steam de la v1.1 sont inclus. Aucune réinstallation nécessaire si la VF fonctionne déjà.\n\n')
     body=(f'Traduction française non officielle pour **Steam v1.C · build 27463712**.\n\n{links}\n\n{news}'
           'Extrayez le ZIP correspondant à votre système, puis lancez `Traduction-FR.cmd` sous Windows '
           'ou `sh Traduction-FR.sh` sous Linux avec Proton. Python et ses licences sont inclus. '

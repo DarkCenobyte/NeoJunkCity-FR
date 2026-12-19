@@ -1,4 +1,5 @@
 ﻿"""Smoke test of the actual portable launcher in a temporary synthetic game."""
+import importlib.util
 import gzip
 import hashlib
 import json
@@ -10,6 +11,72 @@ import tempfile
 import zipfile
 
 from portable import OUTPUT, filename
+from unittest.mock import patch
+
+
+def permissions(pkg, root):
+    """Teste la décision d’élever, sans afficher de demande UAC pendant les tests."""
+    spec=importlib.util.spec_from_file_location('installer',pkg/'Traduction-FR.py')
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    driver=module.Patch(root)
+
+    def require(ok):
+        if not ok:
+            raise ValueError('Décision d’élévation incorrecte')
+
+    def blocked(exception, action, **kwargs):
+        try:
+            driver.run(action,**kwargs)
+        except exception:
+            return
+        raise ValueError('Refus attendu pour '+action)
+
+    original_open=Path.open
+    def denied(path,*args,**kwargs):
+        if path.name=='NJC-FR.verrou':
+            raise PermissionError(13,'Dossier protégé')
+        return original_open(path,*args,**kwargs)
+
+    def retry(action, name):
+        require(name==root.resolve())
+        with patch.object(Path,'open',original_open):
+            module.Patch(name).run(action,worker=True)
+
+    with patch.object(module,'closed'), patch.object(module,'WINDOWS',True), \
+         patch.object(module,'is_admin',return_value=False) as admin, \
+         patch.object(module,'elevate') as elevate:
+        driver.run('installer')
+        driver.run('desinstaller')
+        require(not elevate.called)
+        with patch.object(Path,'open',denied):
+            driver.run('verifier')
+            driver.run('desinstaller')
+            blocked(module.ElevationRequired,'installer',worker=True)
+            admin.return_value=True
+            blocked(module.ElevationRequired,'installer')
+            admin.return_value=False
+            module.WINDOWS=False
+            blocked(PermissionError,'installer')
+            module.WINDOWS=True
+            require(not elevate.called)
+            elevate.side_effect=module.ElevationCancelled
+            blocked(module.ElevationCancelled,'installer')
+            require(elevate.call_count==1 and driver.state()=='original')
+            elevate.side_effect=retry
+            driver.run('installer')
+            driver.run('installer')
+            require(elevate.call_count==2 and driver.state()==module.VERSION)
+            driver.run('desinstaller')
+            require(elevate.call_count==3 and driver.state()=='original')
+        with patch.object(driver,'change',side_effect=PermissionError('Lecture refusée')):
+            blocked(PermissionError,'installer')
+        locked=PermissionError(13,'Fichier verrouillé')
+        locked.winerror=32
+        with patch.object(Path,'rename',side_effect=locked):
+            blocked(PermissionError,'installer')
+        require(elevate.call_count==3 and driver.state()=='original')
+    print('OK autorisations, annulation et refus sans nouvelle demande.')
 
 
 def smoke():
@@ -94,6 +161,8 @@ def smoke():
                 run(verb,True)
                 expect(snapshot()==before,'Modification malgré le refus de '+verb)
 
+        original()
+        permissions(pkg,root)
         original()
         buttons('original',False)
         run('installer')
